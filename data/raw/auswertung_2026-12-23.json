@@ -1,0 +1,183 @@
+{
+  "datum": "2026-12-23",
+  "zeitzone": "Europe/Berlin",
+  "quelle": "https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch",
+  "abgerufen_am": "2026-12-23T17:35:59+01:00",
+  "hinweis_zaehlung": "BETROFFENE_ANLAGE ist die veröffentlichte Anlagen-/Cluster-Bezeichnung. Der Datensatz enthält keine Stückzahl einzelner Windenergieanlagen und unterscheidet nur die Primaerenergieart 'Erneuerbar' (nicht Wind).",
+  "kennzahlen": {
+    "ee_massnahmen": 20,
+    "ee_cluster": 18,
+    "summe_mittlere_leistung_mw": 3402.06,
+    "summe_maximale_leistung_mw": 6284.32,
+    "summe_arbeit_mwh": 36392.63,
+    "rechnerisches_tagesmittel_mw": 1516.36,
+    "probefahrt_in_ee_ausgeschlossen": 0,
+    "aktive_ee_cluster_zum_abrufzeitpunkt": 13,
+    "aktive_ee_massnahmen_zum_abrufzeitpunkt": 14,
+    "aktive_summe_mittlere_leistung_mw": 2866.01
+  },
+  "cluster": [
+    {
+      "name": "UW Dörpen-West",
+      "von": "23.12.2026 06:00",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 734.85,
+      "maximale_leistung_mw": 1180.0,
+      "arbeit_mwh": 13227.25
+    },
+    {
+      "name": "UW Emden-Ost",
+      "von": "23.12.2026 08:00",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 761.75,
+      "maximale_leistung_mw": 2136.0,
+      "arbeit_mwh": 12187.94
+    },
+    {
+      "name": "UW Diele",
+      "von": "23.12.2026 08:00",
+      "bis": "23.12.2026 23:00",
+      "massnahmen": 2,
+      "mittlere_leistung_mw": 436.5,
+      "maximale_leistung_mw": 461.0,
+      "arbeit_mwh": 2728.75
+    },
+    {
+      "name": "AVA Cluster Voslapp",
+      "von": "23.12.2026 14:45",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 263.16,
+      "maximale_leistung_mw": 491.39,
+      "arbeit_mwh": 2434.23
+    },
+    {
+      "name": "SHN Cluster Handewitt T414 T415",
+      "von": "23.12.2026 15:00",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 96.95,
+      "maximale_leistung_mw": 142.43,
+      "arbeit_mwh": 872.58
+    },
+    {
+      "name": "SHN Cluster Süderdonn T412 T413",
+      "von": "23.12.2026 16:15",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 95.16,
+      "maximale_leistung_mw": 100.0,
+      "arbeit_mwh": 737.5
+    },
+    {
+      "name": "SHN Cluster Süderdonn T411",
+      "von": "23.12.2026 16:15",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 95.16,
+      "maximale_leistung_mw": 100.0,
+      "arbeit_mwh": 737.5
+    },
+    {
+      "name": "UW Büttel",
+      "von": "23.12.2026 10:00",
+      "bis": "23.12.2026 18:00",
+      "massnahmen": 2,
+      "mittlere_leistung_mw": 127.89,
+      "maximale_leistung_mw": 300.0,
+      "arbeit_mwh": 603.0
+    },
+    {
+      "name": "WP Emsland",
+      "von": "23.12.2026 14:45",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 55.59,
+      "maximale_leistung_mw": 66.0,
+      "arbeit_mwh": 514.25
+    },
+    {
+      "name": "SHN Cluster Heide West T411 T412",
+      "von": "23.12.2026 16:15",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 50.0,
+      "maximale_leistung_mw": 50.0,
+      "arbeit_mwh": 387.5
+    },
+    {
+      "name": "SHN Cluster Klixbüll",
+      "von": "23.12.2026 16:15",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 50.0,
+      "maximale_leistung_mw": 50.0,
+      "arbeit_mwh": 387.5
+    },
+    {
+      "name": "SHN Cluster Heide West T413",
+      "von": "23.12.2026 16:15",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 50.0,
+      "maximale_leistung_mw": 50.0,
+      "arbeit_mwh": 387.5
+    },
+    {
+      "name": "SHN Cluster Husum Nord",
+      "von": "23.12.2026 16:15",
+      "bis": "24.12.2026 00:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 50.0,
+      "maximale_leistung_mw": 50.0,
+      "arbeit_mwh": 387.5
+    },
+    {
+      "name": "AVA Cluster Twistetal",
+      "von": "23.12.2026 18:30",
+      "bis": "23.12.2026 20:30",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 145.49,
+      "maximale_leistung_mw": 216.01,
+      "arbeit_mwh": 290.99
+    },
+    {
+      "name": "AVA Cluster Würgassen",
+      "von": "23.12.2026 18:45",
+      "bis": "23.12.2026 20:15",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 166.99,
+      "maximale_leistung_mw": 200.72,
+      "arbeit_mwh": 250.49
+    },
+    {
+      "name": "AVA Cluster Elsen",
+      "von": "23.12.2026 18:45",
+      "bis": "23.12.2026 20:15",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 121.63,
+      "maximale_leistung_mw": 171.0,
+      "arbeit_mwh": 182.45
+    },
+    {
+      "name": "OWP Nordsee",
+      "von": "23.12.2026 12:00",
+      "bis": "23.12.2026 12:45",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 62.67,
+      "maximale_leistung_mw": 123.67,
+      "arbeit_mwh": 47.0
+    },
+    {
+      "name": "SHN Cluster Baltic Cable",
+      "von": "23.12.2026 20:15",
+      "bis": "23.12.2026 21:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 38.27,
+      "maximale_leistung_mw": 45.1,
+      "arbeit_mwh": 28.7
+    }
+  ]
+}
