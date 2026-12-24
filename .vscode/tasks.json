@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Redispatch: Heute holen",
+      "detail": "Führt das Projekt mit uv aus: lädt die Redispatch-CSV für heute, erstellt reports/redispatch_<Datum>.md und öffnet den Bericht in VS Code.",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "src/redispatch_heute.py",
+        "--oeffnen"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

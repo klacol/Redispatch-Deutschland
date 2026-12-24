@@ -1,0 +1,11 @@
+{
+  "quelle": "https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch",
+  "datum": "2026-12-24",
+  "abgerufen_am": "2026-12-24T08:30:52+01:00",
+  "datei": "redispatch_2026-12-24.csv",
+  "bytes": 4466384,
+  "sha256": "43170fc8a681ed744d11fddb55b2a8ad5f538b1cfda1aba1c2a9cc7b50b4d1fa",
+  "zeilen": 23263,
+  "erster_beginn": "01.01.2026 00:00",
+  "letzter_beginn": "28.12.2026 10:00"
+}

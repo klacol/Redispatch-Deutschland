@@ -4,12 +4,14 @@
 Der CSV-Download der Netztransparenz-Redispatchseite ist ein ASP.NET-WebForms-
 Postback. Dieses Skript holt die Seite, baut den Postback mit den Formularfeldern
 der Seite nach und filtert die gelieferte CSV anschließend lokal auf den
-gewünschten Tag (Europe/Berlin).
+gewünschten Tag (Europe/Berlin). Zusätzlich entsteht ein lesbarer
+Markdown-Tagesbericht unter reports/redispatch_<Datum>.md.
 
 Beispiel:
-    python src/redispatch_heute.py --datum 2026-12-23
-    python src/redispatch_heute.py --datum 2026-12-23 --json
-    python src/redispatch_heute.py --input data/raw/redispatch_2026-12-23.csv
+    uv run src/redispatch_heute.py --oeffnen
+    uv run src/redispatch_heute.py --datum 2026-12-23
+    uv run src/redispatch_heute.py --datum 2026-12-23 --json
+    uv run src/redispatch_heute.py --input data/raw/redispatch_2026-12-23.csv
 """
 
 from __future__ import annotations
@@ -18,6 +20,8 @@ import argparse
 import hashlib
 import io
 import json
+import shutil
+import subprocess
 import sys
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
@@ -36,6 +40,7 @@ URL = (
 BERLIN = ZoneInfo("Europe/Berlin")
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
+REPORT_DIR = ROOT / "reports"
 
 # Der erste Redispatch-Block der Seite; Modul 5852 ist "kurativer Redispatch".
 MODUL_PREFIX = "dnn$ctr2598$View$"
@@ -194,6 +199,48 @@ def werte_aus(df: pd.DataFrame, datum: str, abgerufen: datetime | None) -> dict[
 
     ee = echt[echt["PRIMAERENERGIEART"] == "Erneuerbar"].copy()
 
+    def richtungskurz(text: str) -> str:
+        if "reduzieren" in text:
+            return "Reduktion"
+        if "erhöhen" in text:
+            return "Erhöhung"
+        return text
+
+    alle_echt = heute[~heute["GRUND_DER_MASSNAHME"].eq("Probefahrt")].copy()
+    gesamt = alle_echt.assign(Richtungskurz=alle_echt["RICHTUNG"].map(richtungskurz))
+    gruppen = (
+        gesamt.groupby(["PRIMAERENERGIEART", "Richtungskurz"], sort=False)
+        .agg(
+            massnahmen=("start", "size"),
+            cluster=("BETROFFENE_ANLAGE", "nunique"),
+            summe_mittlere_leistung_mw=("MITTLERE_LEISTUNG_MW", "sum"),
+            summe_arbeit_mwh=("GESAMTE_ARBEIT_MWH", "sum"),
+        )
+        .reset_index()
+    )
+    alle_kategorien: list[dict[str, Any]] = []
+    for _, r in gruppen.iterrows():
+        alle_kategorien.append(
+            {
+                "primaerenergieart": r["PRIMAERENERGIEART"],
+                "richtung": r["Richtungskurz"],
+                "massnahmen": int(r["massnahmen"]),
+                "cluster": int(r["cluster"]),
+                "summe_mittlere_leistung_mw": round(
+                    float(r["summe_mittlere_leistung_mw"]), 2
+                ),
+                "summe_arbeit_mwh": round(float(r["summe_arbeit_mwh"]), 2),
+            }
+        )
+    art_reihenfolge = {"Erneuerbar": 0, "Konventionell": 1, "Sonstiges": 2}
+    richtung_reihenfolge = {"Reduktion": 0, "Erhöhung": 1}
+    alle_kategorien.sort(
+        key=lambda x: (
+            art_reihenfolge.get(x["primaerenergieart"], 99),
+            richtung_reihenfolge.get(x["richtung"], 99),
+        )
+    )
+
     def summe(d: pd.DataFrame, spalte: str) -> float:
         return round(float(d[spalte].sum()), 2)
 
@@ -250,6 +297,7 @@ def werte_aus(df: pd.DataFrame, datum: str, abgerufen: datetime | None) -> dict[
             ),
         },
         "cluster": cluster,
+        "alle_kategorien": alle_kategorien,
     }
 
     if abgerufen is not None:
@@ -271,6 +319,159 @@ def werte_aus(df: pd.DataFrame, datum: str, abgerufen: datetime | None) -> dict[
 
 def formatiere_zahl(wert: float) -> str:
     return f"{wert:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _abruf_text(iso: str | None) -> str:
+    if not iso:
+        return "nicht verfügbar"
+    dt = datetime.fromisoformat(iso)
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(BERLIN)
+    tz = (dt.tzname() or "").strip()
+    tz = {"CET": "MEZ", "CEST": "MESZ"}.get(tz, tz)
+    return f"{dt:%d.%m.%Y, %H:%M:%S} Uhr {tz}".strip()
+
+
+def _zeitraum_text(von: str, bis: str) -> str:
+    """'24.12.2026 00:00' + '24.12.2026 13:00' -> '00:00–13:00'."""
+    a = datetime.strptime(von, "%d.%m.%Y %H:%M")
+    b = datetime.strptime(bis, "%d.%m.%Y %H:%M")
+    if a.date() == b.date():
+        return f"{a:%H:%M}–{b:%H:%M}"
+    return f"{a:%d.%m. %H:%M}–{b:%d.%m. %H:%M}"
+
+
+def erzeuge_markdown(ergebnis: dict[str, Any]) -> str:
+    """Erzeugt einen lesbaren Tagesbericht aus den Kennzahlen."""
+    k = ergebnis["kennzahlen"]
+    datum = date.fromisoformat(ergebnis["datum"]).strftime("%d.%m.%Y")
+    abgerufen = _abruf_text(ergebnis.get("abgerufen_am"))
+    dateiname = f"redispatch_{ergebnis['datum']}.csv"
+    jsonname = f"auswertung_{ergebnis['datum']}.json"
+
+    zeilen: list[str] = [
+        f"# Redispatch-Bericht – {datum}",
+        "",
+        f"**Datenstand:** {abgerufen}  ",
+        f"**Quelle:** [Netztransparenz – Redispatch]({URL})",
+        "",
+        "## Auf einen Blick",
+        "",
+        "| Kennzahl | Wert |",
+        "|---|---:|",
+        f"| Betroffene erneuerbare Cluster | **{k['ee_cluster']}** |",
+        f"| Reduktionsmaßnahmen | **{k['ee_massnahmen']}** |",
+        f"| Summe der mittleren Leistungen | {formatiere_zahl(k['summe_mittlere_leistung_mw'])} MW |",
+        f"| Gesamte Reduktionsarbeit | {formatiere_zahl(k['summe_arbeit_mwh'])} MWh |",
+        f"| Rechnerisches Tagesmittel | {formatiere_zahl(k['rechnerisches_tagesmittel_mw'])} MW |",
+    ]
+    if "aktive_ee_cluster_zum_abrufzeitpunkt" in k:
+        zeilen += [
+            f"| Zum Abrufzeitpunkt aktiv | {k['aktive_ee_cluster_zum_abrufzeitpunkt']} Cluster ({k['aktive_ee_massnahmen_zum_abrufzeitpunkt']} Maßnahmen) |",
+            f"| Summe der mittleren Leistungen der aktiven Maßnahmen | {formatiere_zahl(k['aktive_summe_mittlere_leistung_mw'])} MW |",
+        ]
+    zeilen += [
+        "",
+        "**Einordnung:** Die Leistungswerte sind Summen der veröffentlichten "
+        "Maßnahmen-Mittelwerte und kein gleichzeitiger Momentanwert. Die Quelle "
+        "veröffentlicht Anlagen-/Cluster-Bezeichnungen; eine Anzahl einzelner "
+        "Windenergieanlagen steht nicht in den Daten. Die Energieart heißt dort "
+        "„Erneuerbar“, nicht „Wind“.",
+        "",
+    ]
+
+    cluster = ergebnis.get("cluster") or []
+    if cluster:
+        zeilen += ["## Größte Cluster nach Reduktionsarbeit", ""]
+        for i, c in enumerate(cluster[:5], 1):
+            zeilen.append(
+                f"{i}. **{c['name']}** – {formatiere_zahl(c['arbeit_mwh'])} MWh "
+                f"(mittlere Leistung {formatiere_zahl(c['mittlere_leistung_mw'])} MW)"
+            )
+        zeilen += [
+            "",
+            "## Alle betroffenen Cluster",
+            "",
+            "Absteigend nach Reduktionsarbeit sortiert. Zeitraum in Ortszeit "
+            "(MEZ/MESZ, Europe/Berlin).",
+            "",
+            "| Cluster | Zeitraum | Maßnahmen | Mittlere Leistung (MW) | Arbeit (MWh) |",
+            "|---|---|---:|---:|---:|",
+        ]
+        for c in cluster:
+            zeilen.append(
+                f"| {c['name']} | {_zeitraum_text(c['von'], c['bis'])} | "
+                f"{c['massnahmen']} | {formatiere_zahl(c['mittlere_leistung_mw'])} | "
+                f"{formatiere_zahl(c['arbeit_mwh'])} |"
+            )
+        zeilen += [
+            f"| **Summe** | | **{k['ee_massnahmen']}** | "
+            f"**{formatiere_zahl(k['summe_mittlere_leistung_mw'])}** | "
+            f"**{formatiere_zahl(k['summe_arbeit_mwh'])}** |",
+            "",
+        ]
+
+    alle = ergebnis.get("alle_kategorien") or []
+    if alle:
+        anzahl_gesamt = sum(g["massnahmen"] for g in alle)
+        zeilen += [
+            "## Alle Redispatch-Kategorien",
+            "",
+            f"Vollständiger Überblick über alle Primärenergiearten und Richtungen "
+            f"(ohne Probefahrten): insgesamt **{anzahl_gesamt}** Maßnahmen. "
+            "Die Clusterzahlen je Gruppe können sich überschneiden.",
+            "",
+            "| Energieart | Richtung | Maßnahmen | Cluster | Summe mittlere Leistung (MW) | Arbeit (MWh) |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+        for g in alle:
+            zeilen.append(
+                f"| {g['primaerenergieart']} | {g['richtung']} | {g['massnahmen']} | "
+                f"{g['cluster']} | {formatiere_zahl(g['summe_mittlere_leistung_mw'])} | "
+                f"{formatiere_zahl(g['summe_arbeit_mwh'])} |"
+            )
+        zeilen.append("")
+
+    zeilen += [
+        "## Methodik",
+        "",
+        f"- Ausgewertet wurden Maßnahmen, deren Zeitraum den {datum} "
+        "(Europe/Berlin) überlappt.",
+        "- **Erneuerbare Reduktion:** `RICHTUNG` = „Wirkleistungseinspeisung "
+        "reduzieren“, `PRIMAERENERGIEART` = „Erneuerbar“; `GRUND_DER_MASSNAHME` "
+        "„Probefahrt“ ist ausgeschlossen.",
+        "- **Cluster:** verschiedene `BETROFFENE_ANLAGE`-Werte; mehrere Maßnahmen "
+        "desselben Clusters sind in der Tabelle addiert.",
+        "- **Aktiv:** Das veröffentlichte Zeitfenster enthält den Abrufzeitpunkt; "
+        "der Leistungswert ist die Summe der Maßnahmen-Mittelwerte.",
+        "- Die Werte sind eine Momentaufnahme. Die Quelle wird im Tagesverlauf "
+        "fortgeschrieben; erneutes Ausführen des Tasks aktualisiert Bericht und "
+        "Rohdaten.",
+        "",
+        "## Dateien",
+        "",
+        f"- Rohdaten: [{dateiname}](../data/raw/{dateiname})",
+        f"- Kennzahlen als JSON: [{jsonname}](../data/raw/{jsonname})",
+        f"- Meta: [redispatch_{ergebnis['datum']}.meta.json]"
+        f"(../data/raw/redispatch_{ergebnis['datum']}.meta.json)",
+        "",
+    ]
+    return "\n".join(zeilen)
+
+
+def oeffne_markdown(pfad: Path) -> None:
+    """Öffnet den Bericht in VS Code, sofern eine CLI verfügbar ist."""
+    for programm in ("code-insiders", "code"):
+        exe = shutil.which(programm)
+        if not exe:
+            continue
+        try:
+            subprocess.Popen([exe, "--reuse-window", str(pfad)])
+            return
+        except OSError:
+            continue
+    print("Hinweis: VS-Code-CLI nicht gefunden. Bericht bitte manuell öffnen:")
+    print(pfad)
 
 
 def drucke_text(ergebnis: dict[str, Any]) -> None:
@@ -316,6 +517,18 @@ def main(argv: list[str] | None = None) -> int:
         help="Vorhandene CSV verwenden, nicht erneut herunterladen",
     )
     p.add_argument("--json", action="store_true", help="Ergebnis als JSON ausgeben")
+    p.add_argument(
+        "--bericht",
+        type=Path,
+        help="Zielpfad für den Markdown-Bericht (Standard: reports/redispatch_<Datum>.md)",
+    )
+    p.add_argument(
+        "--oeffnen",
+        "--open",
+        dest="oeffnen",
+        action="store_true",
+        help="Markdown-Bericht nach dem Erstellen in VS Code öffnen",
+    )
     args = p.parse_args(argv)
 
     datum = date.fromisoformat(args.datum).isoformat()
@@ -359,10 +572,23 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps(ergebnis, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
+    if args.bericht:
+        bericht_pfad = args.bericht.expanduser()
+        if not bericht_pfad.is_absolute():
+            bericht_pfad = Path.cwd() / bericht_pfad
+    else:
+        bericht_pfad = REPORT_DIR / f"redispatch_{datum}.md"
+    bericht_pfad.parent.mkdir(parents=True, exist_ok=True)
+    bericht_pfad.write_text(erzeuge_markdown(ergebnis), encoding="utf-8")
+
     if args.json:
         print(json.dumps(ergebnis, ensure_ascii=False, indent=2))
     else:
         drucke_text(ergebnis)
+        print()
+        print(f"Markdown-Bericht: {bericht_pfad}")
+    if args.oeffnen:
+        oeffne_markdown(bericht_pfad)
     return 0
 
 
