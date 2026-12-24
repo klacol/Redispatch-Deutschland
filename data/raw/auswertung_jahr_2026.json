@@ -2,7 +2,7 @@
   "jahr": 2026,
   "von": "2026-01-01",
   "bis": "2026-12-24",
-  "abgerufen_am": "2026-12-24T09:58:49+01:00",
+  "abgerufen_am": "2026-12-24T10:37:33+01:00",
   "quelle": "https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch",
   "monate": [
     {
@@ -142,31 +142,31 @@
       "name": "Dezember",
       "kurz": "Dez",
       "vollstaendig": false,
-      "ee_reduktion_mwh": 763437.6,
-      "ee_massnahmen": 396,
+      "ee_reduktion_mwh": 764433.6,
+      "ee_massnahmen": 397,
       "ee_cluster": 73,
       "konventionelle_erhoehung_mwh": 709465.84,
       "konventionelle_erhoehung_massnahmen": 612,
-      "verhaeltnis_prozent": 92.9
+      "verhaeltnis_prozent": 92.8
     }
   ],
   "summe": {
-    "ee_reduktion_mwh": 8106316.3,
-    "ee_massnahmen": 6629,
+    "ee_reduktion_mwh": 8107312.3,
+    "ee_massnahmen": 6630,
     "ee_cluster": 227,
     "konventionelle_erhoehung_mwh": 8922869.04,
     "konventionelle_erhoehung_massnahmen": 7650,
     "verhaeltnis_prozent": 110.1,
-    "alle_reduktionen_mwh": 13302962.8,
-    "alle_erhoehungen_mwh": 11534309.02
+    "alle_reduktionen_mwh": 13303958.8,
+    "alle_erhoehungen_mwh": 11534414.27
   },
   "kategorien": [
     {
       "primaerenergieart": "Erneuerbar",
       "richtung": "Reduktion",
-      "massnahmen": 6629,
+      "massnahmen": 6630,
       "cluster": 227,
-      "arbeit_mwh": 8106316.3
+      "arbeit_mwh": 8107312.3
     },
     {
       "primaerenergieart": "Erneuerbar",
@@ -199,9 +199,9 @@
     {
       "primaerenergieart": "Sonstiges",
       "richtung": "Erhöhung",
-      "massnahmen": 1845,
+      "massnahmen": 1846,
       "cluster": 21,
-      "arbeit_mwh": 2609776.48
+      "arbeit_mwh": 2609881.73
     }
   ]
 }

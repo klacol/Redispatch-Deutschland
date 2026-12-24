@@ -1,6 +1,6 @@
 # Redispatch-Jahresbericht 2026
 
-**Datenstand:** 24.12.2026, 09:58:49 Uhr MEZ  
+**Datenstand:** 24.12.2026, 10:37:33 Uhr MEZ  
 **Zeitraum:** 01.01.2026 – 24.12.2026 · **vorläufig**  
 **Quelle:** [Netztransparenz – Redispatch](https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch)
 
@@ -8,15 +8,15 @@
 
 | Kennzahl | Wert |
 |---|---:|
-| EE-Reduktion (Erneuerbar, ohne Probefahrten) | **8.106,3 GWh** |
-| EE-Reduktionsmaßnahmen | 6.629 |
+| EE-Reduktion (Erneuerbar, ohne Probefahrten) | **8.107,3 GWh** |
+| EE-Reduktionsmaßnahmen | 6.630 |
 | Betroffene EE-Cluster (verschiedene Anlagen) | 227 |
 | Konventionelle Erhöhung | **8.922,9 GWh** |
 | Verhältnis konv. Erhöhung / EE-Reduktion | 110 % |
-| Alle Reduktionen (alle Energiearten) | 13.303,0 GWh |
-| Alle Erhöhungen (alle Energiearten) | 11.534,3 GWh |
+| Alle Reduktionen (alle Energiearten) | 13.304,0 GWh |
+| Alle Erhöhungen (alle Energiearten) | 11.534,4 GWh |
 
-**Kurz gesagt:** Im Jahr 2026 wurden bis zum 24.12.2026 **8.106,3 GWh** erneuerbare Erzeugung gedrosselt. Im selben Zeitraum wurden **8.922,9 GWh** konventionelle Erzeugung hochgefahren. Das Verhältnis ist rechnerisch und keine 1:1-Zuordnung einzelner Maßnahmen.
+**Kurz gesagt:** Im Jahr 2026 wurden bis zum 24.12.2026 **8.107,3 GWh** erneuerbare Erzeugung gedrosselt. Im selben Zeitraum wurden **8.922,9 GWh** konventionelle Erzeugung hochgefahren. Das Verhältnis ist rechnerisch und keine 1:1-Zuordnung einzelner Maßnahmen.
 
 > **Vorläufig:** Dezember ist nur bis 24.12.2026 enthalten. Die Monate davor sind vollständig; die Jahressummen sind keine Hochrechnung auf das Gesamtjahr.
 
@@ -41,8 +41,8 @@
 | September | 1.322,6 | 1.539,8 | 116 % | 914 | 110 |
 | Oktober | 1.388,6 | 1.412,6 | 102 % | 669 | 109 |
 | November | 521,9 | 888,4 | 170 % | 446 | 94 |
-| Dezember* | 763,4 | 709,5 | 93 % | 396 | 73 |
-| **2026 (bis 24.12.2026)** | **8.106,3** | **8.922,9** | **110 %** | **6.629** | **227** |
+| Dezember* | 764,4 | 709,5 | 93 % | 397 | 73 |
+| **2026 (bis 24.12.2026)** | **8.107,3** | **8.922,9** | **110 %** | **6.630** | **227** |
 
 *Dezember nur bis 24.12.2026 (unvollständiger Monat). Die Clusterzahl in der Jahressumme zählt jeden Cluster einmal; die Monatswerte können denselben Cluster mehrfach enthalten.*
 
@@ -58,12 +58,12 @@ Vollständiger Überblick über alle Primärenergiearten und Richtungen (ohne Pr
 
 | Energieart | Richtung | Maßnahmen | Cluster | Arbeit (GWh) |
 |---|---|---:|---:|---:|
-| Erneuerbar | Reduktion | 6.629 | 227 | 8.106,3 |
+| Erneuerbar | Reduktion | 6.630 | 227 | 8.107,3 |
 | Erneuerbar | Erhöhung | 12 | 2 | 1,7 |
 | Konventionell | Reduktion | 5.443 | 108 | 5.004,0 |
 | Konventionell | Erhöhung | 7.650 | 137 | 8.922,9 |
 | Sonstiges | Reduktion | 678 | 33 | 192,6 |
-| Sonstiges | Erhöhung | 1.845 | 21 | 2.609,8 |
+| Sonstiges | Erhöhung | 1.846 | 21 | 2.609,9 |
 
 ## Methodik
 

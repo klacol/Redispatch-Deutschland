@@ -17,7 +17,7 @@
 <text x="48" y="90" class="title">Monatliche EE-Reduktion und konventionelle Erhöhung</text>
 <text x="48" y="118" class="subtitle">Veröffentlichte Redispatch-Arbeit in Gigawattstunden (GWh) · ohne Probefahrten</text>
 <rect x="48" y="138" width="13" height="13" rx="3" fill="#16a34a"/>
-<text x="68" y="150" class="legend">EE-Reduktion: 8.106,3 GWh</text>
+<text x="68" y="150" class="legend">EE-Reduktion: 8.107,3 GWh</text>
 <rect x="420" y="138" width="13" height="13" rx="3" fill="#475569"/>
 <text x="440" y="150" class="legend">Konventionelle Erhöhung: 8.922,9 GWh</text>
 <text x="964" y="150" text-anchor="end" class="note">24.12.2026</text>
@@ -65,10 +65,10 @@
 <rect x="828.0" y="393.8" width="22.2" height="76.2" rx="4" fill="#16a34a"/>
 <rect x="855.2" y="340.3" width="22.2" height="129.7" rx="4" fill="#475569"/>
 <text x="852.8" y="496" text-anchor="middle" class="month">Nov</text>
-<rect x="902.2" y="358.5" width="22.2" height="111.5" rx="4" fill="#16a34a"/>
+<rect x="902.2" y="358.4" width="22.2" height="111.6" rx="4" fill="#16a34a"/>
 <rect x="929.4" y="366.4" width="22.2" height="103.6" rx="4" fill="#475569"/>
 <text x="926.9" y="496" text-anchor="middle" class="month">Dez*</text>
 <line x1="74" y1="470" x2="964" y2="470" stroke="#94a3b8" stroke-width="1"/>
-<text x="48" y="530" class="note">Quelle: Netztransparenz – Redispatch · Monatszuordnung nach Maßnahmenbeginn · Stand: 24.12.2026, 09:58:49 Uhr MEZ</text>
+<text x="48" y="530" class="note">Quelle: Netztransparenz – Redispatch · Monatszuordnung nach Maßnahmenbeginn · Stand: 24.12.2026, 10:37:33 Uhr MEZ</text>
 <text x="48" y="548" class="note">Dezember nur bis 24.12.2026 (laufender Monat, unvollständig).</text>
 </svg>
