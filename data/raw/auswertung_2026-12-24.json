@@ -2,19 +2,19 @@
   "datum": "2026-12-24",
   "zeitzone": "Europe/Berlin",
   "quelle": "https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch",
-  "abgerufen_am": "2026-12-24T08:30:52+01:00",
+  "abgerufen_am": "2026-12-24T09:57:00+01:00",
   "hinweis_zaehlung": "BETROFFENE_ANLAGE ist die veröffentlichte Anlagen-/Cluster-Bezeichnung. Der Datensatz enthält keine Stückzahl einzelner Windenergieanlagen und unterscheidet nur die Primaerenergieart 'Erneuerbar' (nicht Wind).",
   "kennzahlen": {
-    "ee_massnahmen": 30,
-    "ee_cluster": 20,
-    "summe_mittlere_leistung_mw": 7964.85,
-    "summe_maximale_leistung_mw": 11379.27,
-    "summe_arbeit_mwh": 49294.28,
-    "rechnerisches_tagesmittel_mw": 2053.93,
+    "ee_massnahmen": 31,
+    "ee_cluster": 21,
+    "summe_mittlere_leistung_mw": 8077.61,
+    "summe_maximale_leistung_mw": 11678.09,
+    "summe_arbeit_mwh": 52992.95,
+    "rechnerisches_tagesmittel_mw": 2208.04,
     "probefahrt_in_ee_ausgeschlossen": 0,
-    "aktive_ee_cluster_zum_abrufzeitpunkt": 15,
-    "aktive_ee_massnahmen_zum_abrufzeitpunkt": 18,
-    "aktive_summe_mittlere_leistung_mw": 4561.49
+    "aktive_ee_cluster_zum_abrufzeitpunkt": 18,
+    "aktive_ee_massnahmen_zum_abrufzeitpunkt": 21,
+    "aktive_summe_mittlere_leistung_mw": 4921.25
   },
   "cluster": [
     {
@@ -22,45 +22,45 @@
       "von": "24.12.2026 00:00",
       "bis": "24.12.2026 13:00",
       "massnahmen": 3,
-      "mittlere_leistung_mw": 2175.5,
+      "mittlere_leistung_mw": 2105.12,
       "maximale_leistung_mw": 1242.0,
-      "arbeit_mwh": 12828.0
+      "arbeit_mwh": 13070.5
     },
     {
       "name": "UW Emden-Ost",
       "von": "24.12.2026 00:00",
       "bis": "24.12.2026 11:45",
       "massnahmen": 2,
-      "mittlere_leistung_mw": 1364.11,
+      "mittlere_leistung_mw": 1357.59,
       "maximale_leistung_mw": 1916.0,
-      "arbeit_mwh": 8029.24
+      "arbeit_mwh": 7991.74
     },
     {
       "name": "UW Büttel",
       "von": "24.12.2026 00:00",
-      "bis": "24.12.2026 12:00",
+      "bis": "24.12.2026 13:00",
       "massnahmen": 2,
-      "mittlere_leistung_mw": 1055.81,
+      "mittlere_leistung_mw": 1019.18,
       "maximale_leistung_mw": 1334.0,
-      "arbeit_mwh": 5803.0
+      "arbeit_mwh": 6406.0
     },
     {
       "name": "AVA Cluster Voslapp",
       "von": "24.12.2026 00:00",
-      "bis": "24.12.2026 10:00",
+      "bis": "24.12.2026 12:15",
       "massnahmen": 1,
-      "mittlere_leistung_mw": 361.94,
+      "mittlere_leistung_mw": 349.54,
       "maximale_leistung_mw": 516.67,
-      "arbeit_mwh": 3619.38
+      "arbeit_mwh": 4281.88
     },
     {
       "name": "UW Diele",
       "von": "24.12.2026 00:00",
       "bis": "24.12.2026 13:00",
       "massnahmen": 3,
-      "mittlere_leistung_mw": 562.08,
+      "mittlere_leistung_mw": 587.55,
       "maximale_leistung_mw": 448.0,
-      "arbeit_mwh": 3123.25
+      "arbeit_mwh": 3163.25
     },
     {
       "name": "AVA Cluster Twistetal",
@@ -83,11 +83,11 @@
     {
       "name": "SHN Cluster Handewitt T414 T415",
       "von": "24.12.2026 00:00",
-      "bis": "24.12.2026 10:00",
+      "bis": "24.12.2026 12:00",
       "massnahmen": 1,
-      "mittlere_leistung_mw": 153.53,
+      "mittlere_leistung_mw": 155.02,
       "maximale_leistung_mw": 205.5,
-      "arbeit_mwh": 1535.29
+      "arbeit_mwh": 1860.29
     },
     {
       "name": "SHN Cluster Baltic Cable",
@@ -97,6 +97,15 @@
       "mittlere_leistung_mw": 124.63,
       "maximale_leistung_mw": 175.1,
       "arbeit_mwh": 1526.7
+    },
+    {
+      "name": "50H_EDIS_CR_PAS",
+      "von": "24.12.2026 02:00",
+      "bis": "24.12.2026 11:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 167.0,
+      "maximale_leistung_mw": 300.0,
+      "arbeit_mwh": 1462.0
     },
     {
       "name": "SHN Cluster Süderdonn T411",
@@ -117,6 +126,33 @@
       "arbeit_mwh": 1046.56
     },
     {
+      "name": "SHN Cluster Heide West T413",
+      "von": "24.12.2026 00:00",
+      "bis": "24.12.2026 12:15",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 83.67,
+      "maximale_leistung_mw": 150.0,
+      "arbeit_mwh": 1025.0
+    },
+    {
+      "name": "SHN Cluster Klixbüll",
+      "von": "24.12.2026 00:00",
+      "bis": "24.12.2026 12:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 84.38,
+      "maximale_leistung_mw": 150.0,
+      "arbeit_mwh": 1012.5
+    },
+    {
+      "name": "SHN Cluster Heide West T411 T412",
+      "von": "24.12.2026 00:00",
+      "bis": "24.12.2026 12:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 84.38,
+      "maximale_leistung_mw": 150.0,
+      "arbeit_mwh": 1012.5
+    },
+    {
       "name": "AVA Cluster Lehrte",
       "von": "24.12.2026 00:30",
       "bis": "24.12.2026 11:30",
@@ -126,42 +162,6 @@
       "arbeit_mwh": 975.0
     },
     {
-      "name": "50H_EDIS_CR_PAS",
-      "von": "24.12.2026 02:00",
-      "bis": "24.12.2026 09:00",
-      "massnahmen": 1,
-      "mittlere_leistung_mw": 130.0,
-      "maximale_leistung_mw": 200.0,
-      "arbeit_mwh": 875.0
-    },
-    {
-      "name": "SHN Cluster Heide West T413",
-      "von": "24.12.2026 00:00",
-      "bis": "24.12.2026 10:00",
-      "massnahmen": 1,
-      "mittlere_leistung_mw": 81.25,
-      "maximale_leistung_mw": 150.0,
-      "arbeit_mwh": 812.5
-    },
-    {
-      "name": "SHN Cluster Klixbüll",
-      "von": "24.12.2026 00:00",
-      "bis": "24.12.2026 10:00",
-      "massnahmen": 1,
-      "mittlere_leistung_mw": 81.25,
-      "maximale_leistung_mw": 150.0,
-      "arbeit_mwh": 812.5
-    },
-    {
-      "name": "SHN Cluster Heide West T411 T412",
-      "von": "24.12.2026 00:00",
-      "bis": "24.12.2026 10:00",
-      "massnahmen": 1,
-      "mittlere_leistung_mw": 81.25,
-      "maximale_leistung_mw": 150.0,
-      "arbeit_mwh": 812.5
-    },
-    {
       "name": "SHN Cluster Süderdonn T412 T413",
       "von": "24.12.2026 00:00",
       "bis": "24.12.2026 06:00",
@@ -169,6 +169,15 @@
       "mittlere_leistung_mw": 100.0,
       "maximale_leistung_mw": 100.0,
       "arbeit_mwh": 600.0
+    },
+    {
+      "name": "AVA Cluster Conneforde",
+      "von": "24.12.2026 08:45",
+      "bis": "24.12.2026 12:00",
+      "massnahmen": 1,
+      "mittlere_leistung_mw": 166.05,
+      "maximale_leistung_mw": 198.82,
+      "arbeit_mwh": 539.67
     },
     {
       "name": "WP Schafflund",
@@ -191,21 +200,21 @@
     {
       "name": "50H_TEN_CR_M2_VIB",
       "von": "24.12.2026 01:45",
-      "bis": "24.12.2026 04:30",
+      "bis": "24.12.2026 11:00",
       "massnahmen": 1,
       "mittlere_leistung_mw": 50.0,
       "maximale_leistung_mw": 50.0,
-      "arbeit_mwh": 138.0
+      "arbeit_mwh": 262.0
     }
   ],
   "alle_kategorien": [
     {
       "primaerenergieart": "Erneuerbar",
       "richtung": "Reduktion",
-      "massnahmen": 30,
-      "cluster": 20,
-      "summe_mittlere_leistung_mw": 7964.85,
-      "summe_arbeit_mwh": 49294.28
+      "massnahmen": 31,
+      "cluster": 21,
+      "summe_mittlere_leistung_mw": 8077.61,
+      "summe_arbeit_mwh": 52992.95
     },
     {
       "primaerenergieart": "Konventionell",
@@ -218,26 +227,26 @@
     {
       "primaerenergieart": "Konventionell",
       "richtung": "Erhöhung",
-      "massnahmen": 24,
-      "cluster": 14,
-      "summe_mittlere_leistung_mw": 4912.86,
-      "summe_arbeit_mwh": 28755.0
+      "massnahmen": 25,
+      "cluster": 15,
+      "summe_mittlere_leistung_mw": 4920.06,
+      "summe_arbeit_mwh": 28451.0
     },
     {
       "primaerenergieart": "Sonstiges",
       "richtung": "Reduktion",
-      "massnahmen": 1,
-      "cluster": 1,
-      "summe_mittlere_leistung_mw": 150.0,
-      "summe_arbeit_mwh": 38.0
+      "massnahmen": 2,
+      "cluster": 2,
+      "summe_mittlere_leistung_mw": 200.0,
+      "summe_arbeit_mwh": 138.0
     },
     {
       "primaerenergieart": "Sonstiges",
       "richtung": "Erhöhung",
-      "massnahmen": 1,
-      "cluster": 1,
-      "summe_mittlere_leistung_mw": 120.0,
-      "summe_arbeit_mwh": 120.0
+      "massnahmen": 2,
+      "cluster": 2,
+      "summe_mittlere_leistung_mw": 476.75,
+      "summe_arbeit_mwh": 741.75
     }
   ],
   "kostenschaetzung": {
@@ -245,20 +254,20 @@
     "methode": "Stundengewichtung mit SMARD-Day-Ahead-Preisen (DE-LU); Energie je Maßnahme gleichmäßig über das Zeitfenster verteilt",
     "quelle_url": "https://www.smard.de/home/marktdaten",
     "preis_api_url": "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1797807600000.json",
-    "preis_abgerufen_am": "2026-12-24T08:51:43+01:00",
+    "preis_abgerufen_am": "2026-12-24T09:57:08+01:00",
     "preisstunden": 24,
     "tagesmittelpreis_eur_mwh": 82.01,
     "ee_abregelung": {
-      "menge_mwh": 49294.28,
-      "gewichteter_preis_eur_mwh": 34.26,
-      "marktwert_eur": 1688961.92
+      "menge_mwh": 52992.95,
+      "gewichteter_preis_eur_mwh": 38.21,
+      "marktwert_eur": 2024815.56
     },
     "konventionelle_erhoehung": {
-      "menge_mwh": 28755.0,
-      "gewichteter_preis_eur_mwh": 42.8,
-      "marktwert_eur": 1230633.84
+      "menge_mwh": 28451.0,
+      "gewichteter_preis_eur_mwh": 42.54,
+      "marktwert_eur": 1210276.24
     },
-    "summe_marktwert_eur": 2919595.75,
-    "vergleich_tagesmittel_eur": 6400984.06
+    "summe_marktwert_eur": 3235091.8,
+    "vergleich_tagesmittel_eur": 6679388.01
   }
 }

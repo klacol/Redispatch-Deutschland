@@ -2,6 +2,8 @@
 
 **Tagesberichte:** [Report-Ordner öffnen](reports/) – dort liegen alle Berichte als `redispatch_<Datum>.md`.
 
+**Jahresbericht 2026:** [redispatch_jahr_2026.md](reports/redispatch_jahr_2026.md) – Monatsliste und Grafiken.
+
 Mit [uv](https://docs.astral.sh/uv/) verwaltetes Python-Werkzeug, um die von [Netztransparenz](https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch) veröffentlichten Redispatchmaßnahmen für den aktuellen Tag abzurufen, auszuwerten und als lesbaren Markdown-Bericht abzulegen.
 
 ## Was macht der VS-Code-Task?
@@ -60,20 +62,82 @@ uv run src/redispatch_heute.py --bericht reports/mein-redispatch.md
 `uv run` richtet bei Bedarf automatisch die virtuelle Umgebung ein. Die Abhängigkeiten
 stehen in `pyproject.toml` und sind mit `uv.lock` reproduzierbar festgeschrieben.
 
+## Jahresauswertung 2026
+
+Der VS-Code-Task **„Redispatch: Jahresbericht 2026“** (`Strg+Umschalt+P` → **Tasks: Run
+Task**) oder
+
+```powershell
+uv run src/redispatch_jahr.py --jahr 2026 --oeffnen
+```
+
+erzeugt [`reports/redispatch_jahr_2026.md`](reports/redispatch_jahr_2026.md) mit:
+
+- einer **Monatsliste** Januar–Dezember 2026 mit EE-Reduktion, konventioneller
+  Erhöhung, Verhältnis, Maßnahmenzahl und betroffenen EE-Clustern,
+- zwei **SVG-Grafiken**: Monatsvergleich als Balkendiagramm und kumulierter
+  Jahresverlauf,
+- einem Überblick über alle Redispatch-Kategorien sowie Methodik und Datenstand.
+
+Der Bericht für 2026 ist **vorläufig**: Dezember enthält Daten bis zum Abruftag
+(derzeit 24.12.2026). Die Monatswerte ordnen die gesamte veröffentlichte Arbeit einer
+Maßnahme dem Monat ihres Beginns zu. Für einen anderen Stichtag kann `--bis
+JJJJ-MM-TT` verwendet werden; mit `--input` wird eine bereits geladene CSV genutzt.
+
+Für den Jahresbericht wird die **komplette Jahres-CSV** eigenständig von
+Netztransparenz abgerufen und als `data/raw/redispatch_<Jahr>.csv` (mit
+`.meta.json`) gespeichert. Der Jahreslauf ist damit nicht von der Tages-CSV
+abhängig.
+
+## Standortdaten
+
+Die Standortzuordnung liegt lokal und manuell pflegbar in
+[`data/geo/standorte.json`](data/geo/standorte.json). Schlüssel ist der exakte
+Text von `BETROFFENE_ANLAGE`; jede Zuordnung enthält `lat`, `lon` (WGS84),
+`status`, `konfidenz`, `methode` und `quelle`. Aufbau und Pflegehinweise stehen in
+[`data/geo/README.md`](data/geo/README.md).
+
+Grundlage sind die Match-Tabellen A1 und J1 aus
+[`cucearda/redispatch-plant-mapping`](https://github.com/cucearda/redispatch-plant-mapping);
+die größten Umspannwerke wurden zusätzlich manuell geprüft. Umspannwerke und
+Cluster werden als lokaler Verteilungsraum verstanden – die Koordinate ist eine
+grobe Standortbasis, keine exakte Anlagenposition.
+
+Die Abdeckung und die offenen Namen zeigt:
+
+```powershell
+uv run src/redispatch_geo.py --jahr 2026
+```
+
+Stand 24.12.2026: 364 Einträge, davon 12 manuell geprüft, 318 aus den
+Mapping-Tabellen übernommen und 34 noch ohne Koordinate. Die räumlich zugeordnete
+Menge beträgt 99,68 % der EE-Reduktion und 99,98 % der konventionellen Erhöhung.
+
 ## Aufbau
 
 ```
 src/redispatch_heute.py                    Abruf, Normalisierung, Auswertung, Markdown-Bericht
-.vscode/tasks.json                         VS-Code-Task „Redispatch: Heute holen“
+src/redispatch_jahr.py                     Jahresauswertung, Monatsliste, Jahresgrafiken
+src/redispatch_geo.py                      Standorttabelle prüfen, Abdeckung ausweisen
+.vscode/tasks.json                         VS-Code-Tasks für Tages- und Jahresbericht
 pyproject.toml                             Projekt- und Abhängigkeitsdefinition (uv)
 uv.lock                                    festgeschriebene Abhängigkeiten
 .gitignore                                 .venv und Python-Caches
 reports/redispatch_<Datum>.md              automatisch erzeugter Tagesbericht
 reports/redispatch_<Datum>_vergleich.svg   Vergleichsgrafik (EE-Reduktion vs. konventionelle Erhöhung)
+reports/redispatch_jahr_2026.md            automatisch erzeugter Jahresbericht 2026
+reports/redispatch_jahr_2026_monat.svg     monatlicher Vergleich
+reports/redispatch_jahr_2026_kumuliert.svg kumulierte Jahresentwicklung
 data/raw/redispatch_<Datum>.csv            vollständiger CSV-Download (Rohdaten)
 data/raw/redispatch_<Datum>.meta.json      Abrufzeitpunkt, SHA-256, Zeilen
+data/raw/redispatch_<Jahr>.csv             kompletter Jahres-CSV-Download (z. B. 2026)
+data/raw/redispatch_<Jahr>.meta.json       Abrufzeitpunkt, SHA-256, Zeilen
 data/raw/auswertung_<Datum>.json           Kennzahlen und Cluster-Tabelle
 data/raw/smard_preise_<Datum>.json         abgerufene SMARD-Day-Ahead-Stundenpreise
+data/raw/auswertung_jahr_2026.json          maschinenlesbare Jahresauswertung
+data/raw/auswertung_geo_2026.json           Abdeckung der Standortzuordnung
+data/geo/standorte.json                    lokale Koordinaten (manuell pflegbar)
+data/geo/README.md                         Schema und Pflegehinweise
 docs/2026-12-23_wind_abregelung.md         Dokumentation des ersten Testlaufs
 ```
 

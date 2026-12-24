@@ -1,0 +1,134 @@
+{
+  "jahr": 2026,
+  "bis": "2026-12-24",
+  "standortdatei": "data\\geo\\standorte.json",
+  "eintraege": 364,
+  "status": {
+    "manuell_geprueft": 12,
+    "uebernommen_A1": 287,
+    "uebernommen_J1": 31,
+    "fehlt": 34
+  },
+  "abdeckung": {
+    "ee_reduktion": {
+      "menge_mwh": 8106316.3,
+      "menge_mit_koordinate_mwh": 8080651.2,
+      "abdeckung_prozent": 99.68,
+      "namen": 227,
+      "namen_mit_koordinate": 198,
+      "fehlende_namen": 29,
+      "fehlende_namen_top": [
+        {
+          "name": "Notfall-RD mit AVA",
+          "menge_mwh": 12031.5
+        },
+        {
+          "name": "50H EE Bartow",
+          "menge_mwh": 3159.0
+        },
+        {
+          "name": "AVA Cluster Diele",
+          "menge_mwh": 2174.6
+        },
+        {
+          "name": "BAG NWAK-Cluster 07 Irsching",
+          "menge_mwh": 1650.0
+        },
+        {
+          "name": "Notfall-RD mit SHN",
+          "menge_mwh": 1614.0
+        },
+        {
+          "name": "AVA Cluster Lamspringe",
+          "menge_mwh": 1162.6
+        },
+        {
+          "name": "Notfall-RD mit BAG",
+          "menge_mwh": 975.0
+        },
+        {
+          "name": "AVA Cluster Niederlangen",
+          "menge_mwh": 884.2
+        },
+        {
+          "name": "AVA Cluster Dillenburg",
+          "menge_mwh": 675.1
+        },
+        {
+          "name": "50H_MNS_CR_LV_WEST1",
+          "menge_mwh": 280.0
+        },
+        {
+          "name": "OWP Nordsee",
+          "menge_mwh": 160.0
+        },
+        {
+          "name": "AVA Cluster Grosskrotzenburg",
+          "menge_mwh": 148.8
+        },
+        {
+          "name": "AVA Cluster Unterweser",
+          "menge_mwh": 129.7
+        },
+        {
+          "name": "AVA Cluster Farge",
+          "menge_mwh": 116.8
+        },
+        {
+          "name": "AVA Cluster Borken T414",
+          "menge_mwh": 110.8
+        },
+        {
+          "name": "50H_EDIS_CR_VIE_Nord",
+          "menge_mwh": 101.0
+        },
+        {
+          "name": "50H_MNS_CR_LV_MITTE",
+          "menge_mwh": 89.0
+        },
+        {
+          "name": "BAG NWAK-Cluster 07a Irsching",
+          "menge_mwh": 65.0
+        },
+        {
+          "name": "50H_MNS_CR_LV_SUED",
+          "menge_mwh": 49.0
+        },
+        {
+          "name": "50H_MNS_CR_LV_WEST2",
+          "menge_mwh": 28.0
+        }
+      ]
+    },
+    "konventionelle_erhoehung": {
+      "menge_mwh": 8922869.04,
+      "menge_mit_koordinate_mwh": 8920684.54,
+      "abdeckung_prozent": 99.98,
+      "namen": 137,
+      "namen_mit_koordinate": 132,
+      "fehlende_namen": 5,
+      "fehlende_namen_top": [
+        {
+          "name": "Kirchlengern GT 1 (KapRes)",
+          "menge_mwh": 1205.0
+        },
+        {
+          "name": "Frankfurt West 5",
+          "menge_mwh": 460.8
+        },
+        {
+          "name": "Frankfurt West 12",
+          "menge_mwh": 385.0
+        },
+        {
+          "name": "Wolfsburg Süd GT 32",
+          "menge_mwh": 76.2
+        },
+        {
+          "name": "Wolfsburg West GUD GT50",
+          "menge_mwh": 57.5
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "datum": "2026-12-24",
   "quelle": "https://www.smard.de/home/marktdaten",
   "api_url": "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1797807600000.json",
-  "abgerufen_am": "2026-12-24T08:51:43+01:00",
+  "abgerufen_am": "2026-12-24T09:57:08+01:00",
   "fenster_timestamp_ms": 1797807600000,
   "meta_data": {
     "version": 1,

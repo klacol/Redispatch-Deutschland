@@ -24,6 +24,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -87,7 +88,7 @@ def _de_zu_zahl(text: str) -> float:
     return float(text.replace(".", "").replace(",", "."))
 
 
-def hole_csv(datum: str, timeout: int = 180) -> tuple[bytes, datetime]:
+def _hole_csv_einmal(datum: str, timeout: int = 180) -> tuple[bytes, datetime]:
     """Löst den CSV-Download der Redispatchseite aus.
 
     Gibt die CSV-Bytes und den Zeitstempel der Antwort (Europe/Berlin) zurück.
@@ -160,6 +161,28 @@ def hole_csv(datum: str, timeout: int = 180) -> tuple[bytes, datetime]:
         abgerufen = datetime.now(BERLIN)
 
     return antwort.content, abgerufen
+
+
+def hole_csv(
+    datum: str, timeout: int = 180, versuche: int = 3
+) -> tuple[bytes, datetime]:
+    """Ruft die Redispatch-CSV mit kurzer Wiederholung bei Serverfehlern ab.
+
+    Der Postback liefert gelegentlich statt der CSV wieder die HTML-Seite
+    (z. B. bei einem abgelaufenen ViewState). In diesem Fall wird der Abruf mit
+    einer frischen Sitzung wiederholt.
+    """
+    letzter_fehler: Exception | None = None
+    for versuch in range(1, versuche + 1):
+        try:
+            return _hole_csv_einmal(datum, timeout)
+        except (requests.RequestException, RuntimeError) as exc:
+            letzter_fehler = exc
+            if versuch < versuche:
+                time.sleep(versuch * 2)
+    raise RuntimeError(
+        f"CSV-Abruf nach {versuche} Versuchen fehlgeschlagen: {letzter_fehler}"
+    ) from letzter_fehler
 
 
 def hole_smard_preise(datum: str, timeout: int = 60) -> dict[str, Any]:

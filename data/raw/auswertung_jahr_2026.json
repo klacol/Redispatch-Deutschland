@@ -1,0 +1,207 @@
+{
+  "jahr": 2026,
+  "von": "2026-01-01",
+  "bis": "2026-12-24",
+  "abgerufen_am": "2026-12-24T09:58:49+01:00",
+  "quelle": "https://www.netztransparenz.de/de-de/Systemdienstleistungen/Betriebsfuehrung/Redispatch",
+  "monate": [
+    {
+      "monat": 1,
+      "name": "Januar",
+      "kurz": "Jan",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 847520.61,
+      "ee_massnahmen": 423,
+      "ee_cluster": 64,
+      "konventionelle_erhoehung_mwh": 1164935.88,
+      "konventionelle_erhoehung_massnahmen": 864,
+      "verhaeltnis_prozent": 137.5
+    },
+    {
+      "monat": 2,
+      "name": "Februar",
+      "kurz": "Feb",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 262623.63,
+      "ee_massnahmen": 214,
+      "ee_cluster": 41,
+      "konventionelle_erhoehung_mwh": 413594.26,
+      "konventionelle_erhoehung_massnahmen": 314,
+      "verhaeltnis_prozent": 157.5
+    },
+    {
+      "monat": 3,
+      "name": "März",
+      "kurz": "Mär",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 580672.63,
+      "ee_massnahmen": 630,
+      "ee_cluster": 98,
+      "konventionelle_erhoehung_mwh": 599505.7,
+      "konventionelle_erhoehung_massnahmen": 725,
+      "verhaeltnis_prozent": 103.2
+    },
+    {
+      "monat": 4,
+      "name": "April",
+      "kurz": "Apr",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 458459.41,
+      "ee_massnahmen": 628,
+      "ee_cluster": 110,
+      "konventionelle_erhoehung_mwh": 479085.65,
+      "konventionelle_erhoehung_massnahmen": 531,
+      "verhaeltnis_prozent": 104.5
+    },
+    {
+      "monat": 5,
+      "name": "Mai",
+      "kurz": "Mai",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 281967.04,
+      "ee_massnahmen": 490,
+      "ee_cluster": 91,
+      "konventionelle_erhoehung_mwh": 175128.51,
+      "konventionelle_erhoehung_massnahmen": 312,
+      "verhaeltnis_prozent": 62.1
+    },
+    {
+      "monat": 6,
+      "name": "Juni",
+      "kurz": "Jun",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 533853.42,
+      "ee_massnahmen": 706,
+      "ee_cluster": 99,
+      "konventionelle_erhoehung_mwh": 487584.27,
+      "konventionelle_erhoehung_massnahmen": 488,
+      "verhaeltnis_prozent": 91.3
+    },
+    {
+      "monat": 7,
+      "name": "Juli",
+      "kurz": "Jul",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 702782.5,
+      "ee_massnahmen": 561,
+      "ee_cluster": 108,
+      "konventionelle_erhoehung_mwh": 592566.75,
+      "konventionelle_erhoehung_massnahmen": 545,
+      "verhaeltnis_prozent": 84.3
+    },
+    {
+      "monat": 8,
+      "name": "August",
+      "kurz": "Aug",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 441933.6,
+      "ee_massnahmen": 552,
+      "ee_cluster": 117,
+      "konventionelle_erhoehung_mwh": 460203.49,
+      "konventionelle_erhoehung_massnahmen": 504,
+      "verhaeltnis_prozent": 104.1
+    },
+    {
+      "monat": 9,
+      "name": "September",
+      "kurz": "Sep",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 1322552.59,
+      "ee_massnahmen": 914,
+      "ee_cluster": 110,
+      "konventionelle_erhoehung_mwh": 1539754.77,
+      "konventionelle_erhoehung_massnahmen": 1116,
+      "verhaeltnis_prozent": 116.4
+    },
+    {
+      "monat": 10,
+      "name": "Oktober",
+      "kurz": "Okt",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 1388617.11,
+      "ee_massnahmen": 669,
+      "ee_cluster": 109,
+      "konventionelle_erhoehung_mwh": 1412641.32,
+      "konventionelle_erhoehung_massnahmen": 931,
+      "verhaeltnis_prozent": 101.7
+    },
+    {
+      "monat": 11,
+      "name": "November",
+      "kurz": "Nov",
+      "vollstaendig": true,
+      "ee_reduktion_mwh": 521896.16,
+      "ee_massnahmen": 446,
+      "ee_cluster": 94,
+      "konventionelle_erhoehung_mwh": 888402.6,
+      "konventionelle_erhoehung_massnahmen": 708,
+      "verhaeltnis_prozent": 170.2
+    },
+    {
+      "monat": 12,
+      "name": "Dezember",
+      "kurz": "Dez",
+      "vollstaendig": false,
+      "ee_reduktion_mwh": 763437.6,
+      "ee_massnahmen": 396,
+      "ee_cluster": 73,
+      "konventionelle_erhoehung_mwh": 709465.84,
+      "konventionelle_erhoehung_massnahmen": 612,
+      "verhaeltnis_prozent": 92.9
+    }
+  ],
+  "summe": {
+    "ee_reduktion_mwh": 8106316.3,
+    "ee_massnahmen": 6629,
+    "ee_cluster": 227,
+    "konventionelle_erhoehung_mwh": 8922869.04,
+    "konventionelle_erhoehung_massnahmen": 7650,
+    "verhaeltnis_prozent": 110.1,
+    "alle_reduktionen_mwh": 13302962.8,
+    "alle_erhoehungen_mwh": 11534309.02
+  },
+  "kategorien": [
+    {
+      "primaerenergieart": "Erneuerbar",
+      "richtung": "Reduktion",
+      "massnahmen": 6629,
+      "cluster": 227,
+      "arbeit_mwh": 8106316.3
+    },
+    {
+      "primaerenergieart": "Erneuerbar",
+      "richtung": "Erhöhung",
+      "massnahmen": 12,
+      "cluster": 2,
+      "arbeit_mwh": 1663.5
+    },
+    {
+      "primaerenergieart": "Konventionell",
+      "richtung": "Reduktion",
+      "massnahmen": 5443,
+      "cluster": 108,
+      "arbeit_mwh": 5004000.47
+    },
+    {
+      "primaerenergieart": "Konventionell",
+      "richtung": "Erhöhung",
+      "massnahmen": 7650,
+      "cluster": 137,
+      "arbeit_mwh": 8922869.04
+    },
+    {
+      "primaerenergieart": "Sonstiges",
+      "richtung": "Reduktion",
+      "massnahmen": 678,
+      "cluster": 33,
+      "arbeit_mwh": 192646.03
+    },
+    {
+      "primaerenergieart": "Sonstiges",
+      "richtung": "Erhöhung",
+      "massnahmen": 1845,
+      "cluster": 21,
+      "arbeit_mwh": 2609776.48
+    }
+  ]
+}

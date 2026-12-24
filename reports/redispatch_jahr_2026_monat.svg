@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="100%" role="img" aria-labelledby="mtitel mdesc">
+<title id="mtitel">Monatliche EE-Reduktion und konventionelle Erhöhung 2026</title>
+<desc id="mdesc">Balkendiagramm mit der monatlichen erneuerbaren Reduktionsarbeit und der konventionellen Erhöhungsarbeit in Gigawattstunden.</desc>
+<style>
+    text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .kicker { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; fill: #64748b; }
+    .title { font-size: 30px; font-weight: 700; }
+    .subtitle { font-size: 16px; fill: #475569; }
+    .axis { font-size: 13px; fill: #64748b; }
+    .month { font-size: 15px; font-weight: 600; fill: #334155; }
+    .legend { font-size: 15px; font-weight: 600; fill: #334155; }
+    .note { font-size: 12.5px; fill: #64748b; }
+    </style>
+<rect x="0" y="0" width="1000" height="560" rx="18" fill="#f8fafc"/>
+<rect x="0" y="0" width="8" height="560" rx="4" fill="#16a34a"/>
+<text x="48" y="46" class="kicker">JAHRESAUSWERTUNG 2026 · REDISPATCH</text>
+<text x="48" y="90" class="title">Monatliche EE-Reduktion und konventionelle Erhöhung</text>
+<text x="48" y="118" class="subtitle">Veröffentlichte Redispatch-Arbeit in Gigawattstunden (GWh) · ohne Probefahrten</text>
+<rect x="48" y="138" width="13" height="13" rx="3" fill="#16a34a"/>
+<text x="68" y="150" class="legend">EE-Reduktion: 8.106,3 GWh</text>
+<rect x="420" y="138" width="13" height="13" rx="3" fill="#475569"/>
+<text x="440" y="150" class="legend">Konventionelle Erhöhung: 8.922,9 GWh</text>
+<text x="964" y="150" text-anchor="end" class="note">24.12.2026</text>
+<line x1="74" y1="470.0" x2="964" y2="470.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="474.0" text-anchor="end" class="axis">0</text>
+<line x1="74" y1="397.0" x2="964" y2="397.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="401.0" text-anchor="end" class="axis">500</text>
+<line x1="74" y1="324.0" x2="964" y2="324.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="328.0" text-anchor="end" class="axis">1.000</text>
+<line x1="74" y1="251.0" x2="964" y2="251.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="255.0" text-anchor="end" class="axis">1.500</text>
+<line x1="74" y1="178.0" x2="964" y2="178.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="64" y="182.0" text-anchor="end" class="axis">2.000</text>
+<text x="74" y="166" class="axis">GWh</text>
+<rect x="86.3" y="346.3" width="22.2" height="123.7" rx="4" fill="#16a34a"/>
+<rect x="113.6" y="299.9" width="22.2" height="170.1" rx="4" fill="#475569"/>
+<text x="111.1" y="496" text-anchor="middle" class="month">Jan</text>
+<rect x="160.5" y="431.7" width="22.2" height="38.3" rx="4" fill="#16a34a"/>
+<rect x="187.8" y="409.6" width="22.2" height="60.4" rx="4" fill="#475569"/>
+<text x="185.2" y="496" text-anchor="middle" class="month">Feb</text>
+<rect x="234.7" y="385.2" width="22.2" height="84.8" rx="4" fill="#16a34a"/>
+<rect x="261.9" y="382.5" width="22.2" height="87.5" rx="4" fill="#475569"/>
+<text x="259.4" y="496" text-anchor="middle" class="month">Mär</text>
+<rect x="308.8" y="403.1" width="22.2" height="66.9" rx="4" fill="#16a34a"/>
+<rect x="336.1" y="400.1" width="22.2" height="69.9" rx="4" fill="#475569"/>
+<text x="333.6" y="496" text-anchor="middle" class="month">Apr</text>
+<rect x="383.0" y="428.8" width="22.2" height="41.2" rx="4" fill="#16a34a"/>
+<rect x="410.2" y="444.4" width="22.2" height="25.6" rx="4" fill="#475569"/>
+<text x="407.8" y="496" text-anchor="middle" class="month">Mai</text>
+<rect x="457.2" y="392.1" width="22.2" height="77.9" rx="4" fill="#16a34a"/>
+<rect x="484.4" y="398.8" width="22.2" height="71.2" rx="4" fill="#475569"/>
+<text x="481.9" y="496" text-anchor="middle" class="month">Jun</text>
+<rect x="531.3" y="367.4" width="22.2" height="102.6" rx="4" fill="#16a34a"/>
+<rect x="558.6" y="383.5" width="22.2" height="86.5" rx="4" fill="#475569"/>
+<text x="556.1" y="496" text-anchor="middle" class="month">Jul</text>
+<rect x="605.5" y="405.5" width="22.2" height="64.5" rx="4" fill="#16a34a"/>
+<rect x="632.8" y="402.8" width="22.2" height="67.2" rx="4" fill="#475569"/>
+<text x="630.2" y="496" text-anchor="middle" class="month">Aug</text>
+<rect x="679.7" y="276.9" width="22.2" height="193.1" rx="4" fill="#16a34a"/>
+<rect x="706.9" y="245.2" width="22.2" height="224.8" rx="4" fill="#475569"/>
+<text x="704.4" y="496" text-anchor="middle" class="month">Sep</text>
+<rect x="753.8" y="267.3" width="22.2" height="202.7" rx="4" fill="#16a34a"/>
+<rect x="781.1" y="263.8" width="22.2" height="206.2" rx="4" fill="#475569"/>
+<text x="778.6" y="496" text-anchor="middle" class="month">Okt</text>
+<rect x="828.0" y="393.8" width="22.2" height="76.2" rx="4" fill="#16a34a"/>
+<rect x="855.2" y="340.3" width="22.2" height="129.7" rx="4" fill="#475569"/>
+<text x="852.8" y="496" text-anchor="middle" class="month">Nov</text>
+<rect x="902.2" y="358.5" width="22.2" height="111.5" rx="4" fill="#16a34a"/>
+<rect x="929.4" y="366.4" width="22.2" height="103.6" rx="4" fill="#475569"/>
+<text x="926.9" y="496" text-anchor="middle" class="month">Dez*</text>
+<line x1="74" y1="470" x2="964" y2="470" stroke="#94a3b8" stroke-width="1"/>
+<text x="48" y="530" class="note">Quelle: Netztransparenz – Redispatch · Monatszuordnung nach Maßnahmenbeginn · Stand: 24.12.2026, 09:58:49 Uhr MEZ</text>
+<text x="48" y="548" class="note">Dezember nur bis 24.12.2026 (laufender Monat, unvollständig).</text>
+</svg>

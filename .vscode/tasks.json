@@ -28,6 +28,32 @@
         "clear": true
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Redispatch: Jahresbericht 2026",
+      "detail": "Erstellt die Jahresauswertung 2026 mit Monatsliste und Grafiken unter reports/.",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "src/redispatch_jahr.py",
+        "--jahr",
+        "2026",
+        "--oeffnen"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONUTF8": "1"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
     }
   ]
 }
