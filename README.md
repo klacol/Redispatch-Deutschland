@@ -10,8 +10,12 @@ Der Task **„Redispatch: Heute holen“** erledigt alles in einem Schritt:
 
 1. Er lädt die Redispatch-CSV von Netztransparenz für das heutige Datum (Europe/Berlin).
 2. Er speichert Rohdaten und maschinenlesbare Kennzahlen unter `data/raw/`.
-3. Er erzeugt einen lesbaren Tagesbericht unter `reports/redispatch_<JJJJ-MM-TT>.md`.
+3. Er erzeugt einen lesbaren Tagesbericht unter `reports/redispatch_<JJJJ-MM-TT>.md` –
+   inklusive Vergleichsgrafik als SVG.
 4. Er öffnet den Bericht in VS Code (wenn die VS-Code-CLI verfügbar ist).
+
+Für die Kostenschätzung ruft der Task zusätzlich die stündlichen Day-Ahead-Preise von
+SMARD (Marktgebiet DE-LU) ab.
 
 ## Nutzung in VS Code
 
@@ -65,19 +69,41 @@ pyproject.toml                             Projekt- und Abhängigkeitsdefinition
 uv.lock                                    festgeschriebene Abhängigkeiten
 .gitignore                                 .venv und Python-Caches
 reports/redispatch_<Datum>.md              automatisch erzeugter Tagesbericht
+reports/redispatch_<Datum>_vergleich.svg   Vergleichsgrafik (EE-Reduktion vs. konventionelle Erhöhung)
 data/raw/redispatch_<Datum>.csv            vollständiger CSV-Download (Rohdaten)
 data/raw/redispatch_<Datum>.meta.json      Abrufzeitpunkt, SHA-256, Zeilen
 data/raw/auswertung_<Datum>.json           Kennzahlen und Cluster-Tabelle
+data/raw/smard_preise_<Datum>.json         abgerufene SMARD-Day-Ahead-Stundenpreise
 docs/2026-12-23_wind_abregelung.md         Dokumentation des ersten Testlaufs
 ```
 
 ## Was steht im Markdown-Bericht?
 
+- **Vergleichsgrafik (SVG):** wie viel erneuerbare Erzeugung gedrosselt und wie viel
+  konventionelle Erzeugung erhöht wurde – als Tagesarbeit in GWh, mit Anteil und
+  Differenz.
 - **Auf einen Blick:** betroffene erneuerbare Cluster, Reduktionsmaßnahmen, Summe der mittleren Leistungen, gesamte Reduktionsarbeit, rechnerisches Tagesmittel und die zum Abrufzeitpunkt aktiven Cluster.
 - **Größte Cluster:** die fünf Cluster mit der meisten Reduktionsarbeit.
 - **Alle betroffenen Cluster:** Tabelle mit Zeitraum, Maßnahmenzahl, mittlerer Leistung und Arbeit, absteigend sortiert.
 - **Alle Redispatch-Kategorien:** Überblick über alle Primärenergiearten und Richtungen (Reduktion/Erhöhung), jeweils ohne Probefahrten.
+- **Was kostet das? (Schätzung):** Marktwert der EE-Reduktion und der konventionellen Mehreinspeisung anhand der stündlichen SMARD-Day-Ahead-Preise (DE-LU), inklusive Preisabrufzeitpunkt, Methode und Jahreskontext.
 - **Methodik und Dateilinks:** Filterregeln, Einordnung der Werte und Links zu Rohdaten und JSON.
+
+Die Vergleichsgrafik stellt die Summe der veröffentlichten `GESAMTE_ARBEIT_MWH` für
+„Erneuerbar – Reduktion“ und „Konventionell – Erhöhung“ gegenüber. Sie zeigt keine
+1:1-Zuordnung einzelner Abregelungs- und Ersatzmaßnahmen; konventionelle Reduktion
+und sonstige Maßnahmen sind nicht dargestellt. Die Zeile „Nicht als konventionelle
+Erhöhung erfasst“ heißt nicht, dass diese Energie nicht ersetzt wurde: Die
+vermarktete oder geplante Einspeisung fällt weg und muss im System anderweitig
+ausgeglichen werden – auch durch eine geringere Last bzw. Lastreduktion, andere
+Erzeugung, Importe oder Speicher.
+
+Der Abschnitt **„Was kostet das?“** bewertet die EE-Reduktion und die konventionelle
+Erhöhung mit den stündlichen Day-Ahead-Preisen von SMARD (DE-LU). Die Arbeit jeder
+Maßnahme wird dafür gleichmäßig über ihr Zeitfenster verteilt. Das Ergebnis ist eine
+Schätzung des Marktwerts – keine Abrechnung tatsächlicher Redispatchkosten und ohne
+Importe, Lastmaßnahmen oder Reservekraftwerke. Quelle und Preisabrufzeitpunkt stehen
+im Bericht.
 
 ## Zählregeln und Datenhinweise
 

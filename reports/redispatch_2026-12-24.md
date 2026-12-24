@@ -5,6 +5,10 @@
 
 ## Auf einen Blick
 
+![EE-Erzeugung gedrosselt und konventionell hochgefahren am 24.12.2026](redispatch_2026-12-24_vergleich.svg)
+
+*EE-Abregelung und konventionelle Erhöhung als Tagesarbeit in GWh.*
+
 | Kennzahl | Wert |
 |---|---:|
 | Betroffene erneuerbare Cluster | **20** |
@@ -16,6 +20,7 @@
 | Summe der mittleren Leistungen der aktiven Maßnahmen | 4.561,49 MW |
 
 **Einordnung:** Die Leistungswerte sind Summen der veröffentlichten Maßnahmen-Mittelwerte und kein gleichzeitiger Momentanwert. Die Quelle veröffentlicht Anlagen-/Cluster-Bezeichnungen; eine Anzahl einzelner Windenergieanlagen steht nicht in den Daten. Die Energieart heißt dort „Erneuerbar“, nicht „Wind“.
+Die Differenz zur konventionellen Erhöhung kann auch durch Lastreduktion, Importe, Speicher oder andere Maßnahmen ausgeglichen werden.
 
 ## Größte Cluster nach Reduktionsarbeit
 
@@ -64,6 +69,24 @@ Vollständiger Überblick über alle Primärenergiearten und Richtungen (ohne Pr
 | Konventionell | Erhöhung | 24 | 14 | 4.912,86 | 28.755,00 |
 | Sonstiges | Reduktion | 1 | 1 | 150,00 | 38,00 |
 | Sonstiges | Erhöhung | 1 | 1 | 120,00 | 120,00 |
+
+## Was kostet das? (Schätzung)
+
+**Wichtig: Das ist eine Schätzung, keine Abrechnung.** Die Redispatch-CSV enthält keine Preise. Für die Größenordnung werden die veröffentlichten Energiemengen mit den stündlichen Day-Ahead-Preisen von SMARD (Marktgebiet DE-LU) bewertet.
+
+| Baustein | Menge (MWh) | Stundengewichteter Börsenpreis | Marktwert |
+|---|---:|---:|---:|
+| EE-Erzeugung gedrosselt (entgangener Marktwert) | 49.294,28 | 34,26 €/MWh | 1,69 Mio. € |
+| Konventionelle Mehreinspeisung | 28.755,00 | 42,80 €/MWh | 1,23 Mio. € |
+| **Summe der Marktwerte** | **78.049,28** | | **2,92 Mio. €** |
+
+Der einfache Tagesdurchschnittspreis betrug 82,01 €/MWh. Daraus ergäbe sich ein Vergleichswert von 6,40 Mio. €; die stundengewichtete Schätzung ist niedriger, weil die Maßnahmen überwiegend in den Nachtstunden mit niedrigen Preisen stattfanden.
+
+*Methode: Die Arbeit jeder Maßnahme wird gleichmäßig über ihr veröffentlichtes Zeitfenster verteilt und je Stunde mit dem Day-Ahead-Preis bewertet. Es werden keine tatsächlichen Redispatchkosten, Entschädigungen, Importe oder Lastmaßnahmen abgebildet.*
+
+*Preisquelle: [SMARD – Marktpreise DE-LU](https://www.smard.de/home/marktdaten) · Preisabruf: 24.12.2026, 08:51 Uhr MEZ · 24 Stunden*
+
+**Jahreskontext (2025, vorläufig):** Laut SMARD betrug das gesamte Netzengpassmanagement 3,071 Mrd. €. Davon entfielen 433 Mio. € auf den finanziellen Ausgleich für abgeregelte EE (9,379 TWh; rund 46 €/MWh) und 1,176 Mrd. € auf Redispatch mit konventionellen Marktkraftwerken. [SMARD-Jahresartikel](https://www.smard.de/page/home/topic-article/216804/219906/massnahmenvolumen-im-gesamtjahr-stabil)
 
 ## Methodik
 

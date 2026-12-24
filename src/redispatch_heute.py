@@ -5,7 +5,8 @@ Der CSV-Download der Netztransparenz-Redispatchseite ist ein ASP.NET-WebForms-
 Postback. Dieses Skript holt die Seite, baut den Postback mit den Formularfeldern
 der Seite nach und filtert die gelieferte CSV anschließend lokal auf den
 gewünschten Tag (Europe/Berlin). Zusätzlich entsteht ein lesbarer
-Markdown-Tagesbericht unter reports/redispatch_<Datum>.md.
+Markdown-Tagesbericht unter reports/redispatch_<Datum>.md. Für eine
+Kostenschätzung werden stündliche SMARD-Day-Ahead-Preise (DE-LU) verwendet.
 
 Beispiel:
     uv run src/redispatch_heute.py --oeffnen
@@ -41,6 +42,14 @@ BERLIN = ZoneInfo("Europe/Berlin")
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 REPORT_DIR = ROOT / "reports"
+
+# SMARD (Bundesnetzagentur): stündlicher Day-Ahead-Preis Deutschland/Luxemburg.
+SMARD_PRICE_API = "https://www.smard.de/app/chart_data/4169/DE-LU"
+SMARD_PRICE_PAGE = "https://www.smard.de/home/marktdaten"
+SMARD_JAHRESKONTEXT = (
+    "https://www.smard.de/page/home/topic-article/216804/219906/"
+    "massnahmenvolumen-im-gesamtjahr-stabil"
+)
 
 # Der erste Redispatch-Block der Seite; Modul 5852 ist "kurativer Redispatch".
 MODUL_PREFIX = "dnn$ctr2598$View$"
@@ -151,6 +160,153 @@ def hole_csv(datum: str, timeout: int = 180) -> tuple[bytes, datetime]:
         abgerufen = datetime.now(BERLIN)
 
     return antwort.content, abgerufen
+
+
+def hole_smard_preise(datum: str, timeout: int = 60) -> dict[str, Any]:
+    """Holt stündliche Day-Ahead-Preise (Marktgebiet DE-LU) von SMARD.
+
+    Die SMARD-Chart-API ist offen und liefert Wochenfenster. Aus dem Index wird
+    das passende Fenster gewählt und daraus die Stunden des gewählten Tages in
+    Ortszeit (Europe/Berlin) extrahiert.
+    """
+    ziel = date.fromisoformat(datum)
+    session = requests.Session()
+    session.headers.update({"User-Agent": USER_AGENT})
+
+    index_antwort = session.get(
+        f"{SMARD_PRICE_API}/index_hour.json", timeout=timeout
+    )
+    index_antwort.raise_for_status()
+    index_daten = index_antwort.json()
+
+    passend: list[tuple[date, int]] = []
+    for ms in index_daten.get("timestamps", []):
+        start = datetime.fromtimestamp(ms / 1000, BERLIN).date()
+        if start <= ziel:
+            passend.append((start, ms))
+    if not passend:
+        raise RuntimeError(f"Kein SMARD-Preisfenster für {datum} gefunden.")
+
+    _, fenster_ms = max(passend)
+    daten_url = f"{SMARD_PRICE_API}/4169_DE-LU_hour_{fenster_ms}.json"
+    daten_antwort = session.get(daten_url, timeout=timeout)
+    daten_antwort.raise_for_status()
+    daten = daten_antwort.json()
+
+    stunden: list[dict[str, Any]] = []
+    for ms, preis in daten.get("series", []):
+        if preis is None:
+            continue
+        dt = datetime.fromtimestamp(ms / 1000, BERLIN)
+        if dt.date() == ziel:
+            stunden.append(
+                {"zeit": dt.isoformat(), "preis_eur_mwh": float(preis)}
+            )
+    stunden.sort(key=lambda h: h["zeit"])
+    if not stunden:
+        raise RuntimeError(
+            f"Keine SMARD-Day-Ahead-Preise für {datum} verfügbar."
+        )
+
+    return {
+        "datum": datum,
+        "quelle": SMARD_PRICE_PAGE,
+        "api_url": daten_url,
+        "abgerufen_am": datetime.now(BERLIN).isoformat(timespec="seconds"),
+        "fenster_timestamp_ms": fenster_ms,
+        "meta_data": daten.get("meta_data"),
+        "stunden": stunden,
+    }
+
+
+def berechne_kostenschaetzung(
+    df: pd.DataFrame, datum: str, preise: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Schätzt den Börsenwert der EE-Reduktion und der konventionellen Erhöhung.
+
+    Die veröffentlichte Arbeit einer Maßnahme wird gleichmäßig über ihr
+    Zeitfenster verteilt und stündlich mit dem Day-Ahead-Preis bewertet.
+    Das ist eine Marktwert-Schätzung, keine Abrechnung der Redispatchkosten.
+    """
+    tag = pd.Timestamp(date.fromisoformat(datum))
+    tag_ende = tag + pd.Timedelta(days=1)
+
+    preis_map: dict[pd.Timestamp, float] = {}
+    for h in preise.get("stunden", []):
+        zeit = pd.Timestamp(h["zeit"]).tz_localize(None)
+        preis_map[zeit] = float(h["preis_eur_mwh"])
+    if not preis_map:
+        return None
+
+    heute = df[(df["start"] < tag_ende) & (df["ende"] > tag)]
+    ohne_test = heute[~heute["GRUND_DER_MASSNAHME"].eq("Probefahrt")]
+    ee = ohne_test[
+        (ohne_test["PRIMAERENERGIEART"] == "Erneuerbar")
+        & ohne_test["RICHTUNG"].str.contains("reduzieren", case=False, na=False)
+    ]
+    konv = ohne_test[
+        (ohne_test["PRIMAERENERGIEART"] == "Konventionell")
+        & ohne_test["RICHTUNG"].str.contains("erhöhen", case=False, na=False)
+    ]
+
+    def bewerte(zeilen: pd.DataFrame) -> tuple[float, float, float]:
+        wert = 0.0
+        menge = 0.0
+        ohne_preis = 0.0
+        for _, r in zeilen.iterrows():
+            dauer = (r["ende"] - r["start"]).total_seconds() / 3600.0
+            if dauer <= 0:
+                continue
+            for stunde in pd.date_range(
+                tag, tag_ende - pd.Timedelta(hours=1), freq="h"
+            ):
+                a = max(r["start"], stunde)
+                b = min(r["ende"], stunde + pd.Timedelta(hours=1))
+                if b <= a:
+                    continue
+                anteil = (b - a).total_seconds() / 3600.0 / dauer
+                energie = float(r["GESAMTE_ARBEIT_MWH"]) * anteil
+                preis = preis_map.get(stunde)
+                if preis is None:
+                    ohne_preis += energie
+                else:
+                    wert += energie * preis
+                    menge += energie
+        return menge, wert, ohne_preis
+
+    ee_menge, ee_wert, ee_offen = bewerte(ee)
+    konv_menge, konv_wert, konv_offen = bewerte(konv)
+    if ee_menge <= 0 or (ee_offen + konv_offen) > 0.01:
+        return None
+
+    tagesmittel = sum(preis_map.values()) / len(preis_map)
+    gesamt_menge = ee_menge + konv_menge
+    return {
+        "art": "Schätzung",
+        "methode": (
+            "Stundengewichtung mit SMARD-Day-Ahead-Preisen (DE-LU); "
+            "Energie je Maßnahme gleichmäßig über das Zeitfenster verteilt"
+        ),
+        "quelle_url": SMARD_PRICE_PAGE,
+        "preis_api_url": preise.get("api_url"),
+        "preis_abgerufen_am": preise.get("abgerufen_am"),
+        "preisstunden": len(preis_map),
+        "tagesmittelpreis_eur_mwh": round(tagesmittel, 2),
+        "ee_abregelung": {
+            "menge_mwh": round(ee_menge, 2),
+            "gewichteter_preis_eur_mwh": round(ee_wert / ee_menge, 2),
+            "marktwert_eur": round(ee_wert, 2),
+        },
+        "konventionelle_erhoehung": {
+            "menge_mwh": round(konv_menge, 2),
+            "gewichteter_preis_eur_mwh": (
+                round(konv_wert / konv_menge, 2) if konv_menge else None
+            ),
+            "marktwert_eur": round(konv_wert, 2),
+        },
+        "summe_marktwert_eur": round(ee_wert + konv_wert, 2),
+        "vergleich_tagesmittel_eur": round(tagesmittel * gesamt_menge, 2),
+    }
 
 
 def lade_csv(quelle: str | Path | io.BytesIO) -> pd.DataFrame:
@@ -341,7 +497,139 @@ def _zeitraum_text(von: str, bis: str) -> str:
     return f"{a:%d.%m. %H:%M}–{b:%d.%m. %H:%M}"
 
 
-def erzeuge_markdown(ergebnis: dict[str, Any]) -> str:
+def _vergleichswerte(ergebnis: dict[str, Any]) -> dict[str, float] | None:
+    """Liefert EE-Reduktion und konventionelle Erhöhung für die Vergleichsgrafik."""
+    gruppen = {
+        (g["primaerenergieart"], g["richtung"]): g
+        for g in (ergebnis.get("alle_kategorien") or [])
+    }
+    ee = gruppen.get(("Erneuerbar", "Reduktion"))
+    if not ee or float(ee["summe_arbeit_mwh"]) <= 0:
+        return None
+    konv = gruppen.get(("Konventionell", "Erhöhung"))
+    ee_mwh = float(ee["summe_arbeit_mwh"])
+    konv_mwh = float(konv["summe_arbeit_mwh"]) if konv else 0.0
+    return {
+        "ee_mwh": ee_mwh,
+        "konv_mwh": konv_mwh,
+        "anteil_prozent": konv_mwh / ee_mwh * 100.0,
+        "differenz_mwh": ee_mwh - konv_mwh,
+    }
+
+
+def _abruf_kurz(iso: str | None) -> str:
+    if not iso:
+        return "Datenstand unbekannt"
+    dt = datetime.fromisoformat(iso)
+    if dt.tzinfo is not None:
+        dt = dt.astimezone(BERLIN)
+    tz = (dt.tzname() or "").strip()
+    tz = {"CET": "MEZ", "CEST": "MESZ"}.get(tz, tz)
+    return f"{dt:%d.%m.%Y, %H:%M} Uhr {tz}".strip()
+
+
+def _gwh(mwh: float) -> str:
+    """MWh als GWh mit einer Nachkommastelle im deutschen Zahlenformat."""
+    return f"{mwh / 1000.0:,.1f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _mio_euro(wert: float) -> str:
+    return (
+        f"{wert / 1_000_000:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        + " Mio. €"
+    )
+
+
+def erzeuge_vergleich_svg(ergebnis: dict[str, Any]) -> str | None:
+    """Erzeugt eine einfache Vergleichsgrafik als eigenständiges SVG.
+
+    Zwei Balken zeigen die EE-Reduktionsarbeit und die konventionelle
+    Erhöhungsarbeit in GWh. Die Grafik ist bewusst ohne Chart-Bibliothek
+    gebaut, damit sie offline und in der VS-Code-Markdown-Vorschau funktioniert.
+    """
+    v = _vergleichswerte(ergebnis)
+    if v is None:
+        return None
+
+    ee = v["ee_mwh"]
+    konv = v["konv_mwh"]
+    anteil = v["anteil_prozent"]
+    differenz = v["differenz_mwh"]
+    datum = date.fromisoformat(ergebnis["datum"]).strftime("%d.%m.%Y")
+    stand = _abruf_kurz(ergebnis.get("abgerufen_am"))
+
+    plot_breite = 904.0
+    max_wert = max(ee, konv, 1.0)
+    ee_breite = plot_breite * ee / max_wert
+    konv_breite = plot_breite * konv / max_wert
+
+    if differenz >= 0:
+        differenz_text = (
+            f"{_gwh(differenz)} GWh · {differenz / ee * 100:.0f} % der EE-Abregelung"
+        )
+    else:
+        differenz_text = (
+            f"Konventionelle Erhöhung übersteigt EE-Abregelung um {_gwh(-differenz)} GWh"
+        )
+
+    in_bar = ""
+    if konv_breite >= 270:
+        in_bar = (
+            f'<text x="66" y="333" class="inbar">≈ {anteil:.0f} % der EE-Abregelung</text>'
+        )
+
+    style = """
+    text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .kicker { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; fill: #64748b; }
+    .title { font-size: 30px; font-weight: 700; }
+    .subtitle { font-size: 17px; fill: #475569; }
+    .label { font-size: 20px; font-weight: 700; }
+    .value { font-size: 28px; font-weight: 700; }
+    .inbar { font-size: 17px; font-weight: 700; fill: #ffffff; }
+    .diff-label { font-size: 16px; font-weight: 600; fill: #475569; }
+    .diff-value { font-size: 19px; font-weight: 700; }
+    .note { font-size: 13px; fill: #64748b; }
+    """
+    beschreibung = (
+        f"{_gwh(ee)} GWh erneuerbare Erzeugung wurden per Redispatch gedrosselt; "
+        f"{_gwh(konv)} GWh konventionelle Erzeugung wurden erhöht. "
+        f"Das entspricht etwa {anteil:.0f} Prozent der EE-Reduktion."
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" width="100%" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">EE-Abregelung und konventionelle Erhöhung am {datum}</title>
+  <desc id="chart-desc">{beschreibung}</desc>
+  <style>{style}</style>
+  <rect x="0" y="0" width="1000" height="510" rx="18" fill="#f8fafc"/>
+  <rect x="0" y="0" width="8" height="510" rx="4" fill="#16a34a"/>
+
+  <text x="48" y="50" class="kicker">REDISPATCH-TAGESBILANZ · {datum}</text>
+  <text x="48" y="96" class="title">EE-Erzeugung gedrosselt, konventionell hochgefahren</text>
+  <text x="48" y="126" class="subtitle">Tagesarbeit der veröffentlichten Maßnahmen · Energie in Gigawattstunden (GWh)</text>
+
+  <text x="48" y="180" class="label">EE-Erzeugung gedrosselt</text>
+  <text x="952" y="180" text-anchor="end" class="value">{_gwh(ee)} GWh</text>
+  <rect x="48" y="194" width="{ee_breite:.1f}" height="58" rx="8" fill="#16a34a"/>
+
+  <text x="48" y="298" class="label">Konventionell hochgefahren</text>
+  <text x="952" y="298" text-anchor="end" class="value">{_gwh(konv)} GWh</text>
+  <rect x="48" y="312" width="{konv_breite:.1f}" height="58" rx="8" fill="#475569"/>
+  {in_bar}
+
+  <line x1="48" y1="396" x2="952" y2="396" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="426" class="diff-label">Nicht als konventionelle Erhöhung erfasst</text>
+  <text x="952" y="426" text-anchor="end" class="diff-value">{differenz_text}</text>
+
+  <text x="48" y="459" class="note">Quelle: Netztransparenz – Redispatch · Stand: {stand} · ohne Probefahrten</text>
+  <text x="48" y="477" class="note">Summe der veröffentlichten Maßnahmen-Arbeit (GESAMTE_ARBEIT_MWH). Keine 1:1-Zuordnung von Abregelung und Ersatz.</text>
+  <text x="48" y="495" class="note">Nicht dargestellt: konventionelle Reduktion und sonstige Maßnahmen.</text>
+</svg>
+'''
+
+
+def erzeuge_markdown(
+    ergebnis: dict[str, Any], bild_datei: str | None = None
+) -> str:
     """Erzeugt einen lesbaren Tagesbericht aus den Kennzahlen."""
     k = ergebnis["kennzahlen"]
     datum = date.fromisoformat(ergebnis["datum"]).strftime("%d.%m.%Y")
@@ -357,6 +645,15 @@ def erzeuge_markdown(ergebnis: dict[str, Any]) -> str:
         "",
         "## Auf einen Blick",
         "",
+    ]
+    if bild_datei:
+        zeilen += [
+            f"![EE-Erzeugung gedrosselt und konventionell hochgefahren am {datum}]({bild_datei})",
+            "",
+            "*EE-Abregelung und konventionelle Erhöhung als Tagesarbeit in GWh.*",
+            "",
+        ]
+    zeilen += [
         "| Kennzahl | Wert |",
         "|---|---:|",
         f"| Betroffene erneuerbare Cluster | **{k['ee_cluster']}** |",
@@ -377,6 +674,8 @@ def erzeuge_markdown(ergebnis: dict[str, Any]) -> str:
         "veröffentlicht Anlagen-/Cluster-Bezeichnungen; eine Anzahl einzelner "
         "Windenergieanlagen steht nicht in den Daten. Die Energieart heißt dort "
         "„Erneuerbar“, nicht „Wind“.",
+        "Die Differenz zur konventionellen Erhöhung kann auch durch Lastreduktion, "
+        "Importe, Speicher oder andere Maßnahmen ausgeglichen werden.",
         "",
     ]
 
@@ -431,6 +730,57 @@ def erzeuge_markdown(ergebnis: dict[str, Any]) -> str:
                 f"{formatiere_zahl(g['summe_arbeit_mwh'])} |"
             )
         zeilen.append("")
+
+    kosten = ergebnis.get("kostenschaetzung")
+    if kosten:
+        ee_k = kosten["ee_abregelung"]
+        konv_k = kosten["konventionelle_erhoehung"]
+        gesamt_menge = ee_k["menge_mwh"] + konv_k["menge_mwh"]
+        zeilen += [
+            "## Was kostet das? (Schätzung)",
+            "",
+            "**Wichtig: Das ist eine Schätzung, keine Abrechnung.** Die "
+            "Redispatch-CSV enthält keine Preise. Für die Größenordnung werden "
+            "die veröffentlichten Energiemengen mit den stündlichen "
+            "Day-Ahead-Preisen von SMARD (Marktgebiet DE-LU) bewertet.",
+            "",
+            "| Baustein | Menge (MWh) | Stundengewichteter Börsenpreis | Marktwert |",
+            "|---|---:|---:|---:|",
+            f"| EE-Erzeugung gedrosselt (entgangener Marktwert) | "
+            f"{formatiere_zahl(ee_k['menge_mwh'])} | "
+            f"{formatiere_zahl(ee_k['gewichteter_preis_eur_mwh'])} €/MWh | "
+            f"{_mio_euro(ee_k['marktwert_eur'])} |",
+            f"| Konventionelle Mehreinspeisung | "
+            f"{formatiere_zahl(konv_k['menge_mwh'])} | "
+            f"{formatiere_zahl(konv_k['gewichteter_preis_eur_mwh'])} €/MWh | "
+            f"{_mio_euro(konv_k['marktwert_eur'])} |",
+            f"| **Summe der Marktwerte** | **{formatiere_zahl(gesamt_menge)}** | | "
+            f"**{_mio_euro(kosten['summe_marktwert_eur'])}** |",
+            "",
+            f"Der einfache Tagesdurchschnittspreis betrug "
+            f"{formatiere_zahl(kosten['tagesmittelpreis_eur_mwh'])} €/MWh. Daraus "
+            f"ergäbe sich ein Vergleichswert von "
+            f"{_mio_euro(kosten['vergleich_tagesmittel_eur'])}; die stundengewichtete "
+            "Schätzung ist niedriger, weil die Maßnahmen überwiegend in den "
+            "Nachtstunden mit niedrigen Preisen stattfanden.",
+            "",
+            "*Methode: Die Arbeit jeder Maßnahme wird gleichmäßig über ihr "
+            "veröffentlichtes Zeitfenster verteilt und je Stunde mit dem "
+            "Day-Ahead-Preis bewertet. Es werden keine tatsächlichen "
+            "Redispatchkosten, Entschädigungen, Importe oder Lastmaßnahmen "
+            "abgebildet.*",
+            "",
+            f"*Preisquelle: [SMARD – Marktpreise DE-LU]({kosten['quelle_url']}) · "
+            f"Preisabruf: {_abruf_kurz(kosten.get('preis_abgerufen_am'))} · "
+            f"{kosten['preisstunden']} Stunden*",
+            "",
+            "**Jahreskontext (2025, vorläufig):** Laut SMARD betrug das gesamte "
+            "Netzengpassmanagement 3,071 Mrd. €. Davon entfielen 433 Mio. € auf "
+            "den finanziellen Ausgleich für abgeregelte EE (9,379 TWh; rund "
+            "46 €/MWh) und 1,176 Mrd. € auf Redispatch mit konventionellen "
+            f"Marktkraftwerken. [SMARD-Jahresartikel]({SMARD_JAHRESKONTEXT})",
+            "",
+        ]
 
     zeilen += [
         "## Methodik",
@@ -498,6 +848,13 @@ def drucke_text(ergebnis: dict[str, Any]) -> None:
             f"Zum Abrufzeitpunkt aktiv: {k['aktive_ee_cluster_zum_abrufzeitpunkt']} "
             f"Cluster, {formatiere_zahl(k['aktive_summe_mittlere_leistung_mw'])} MW "
             "(Summe der mittleren Leistungen)"
+        )
+    kosten = ergebnis.get("kostenschaetzung")
+    if kosten:
+        print()
+        print(
+            "Kostenschaetzung (Marktwert, keine Abrechnung): "
+            f"{_mio_euro(kosten['summe_marktwert_eur'])}"
         )
     print()
     print("Hinweis: Das sind Anlagen-/Cluster-Bezeichnungen, keine Anzahl")
@@ -567,6 +924,33 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     ergebnis = werte_aus(df, datum, abgerufen)
+
+    # Tagesaktuelle SMARD-Day-Ahead-Preise für die Kostenschätzung.
+    preis_datei = RAW_DIR / f"smard_preise_{datum}.json"
+    preise: dict[str, Any] | None = None
+    try:
+        preise = hole_smard_preise(datum)
+        preis_datei.write_text(
+            json.dumps(preise, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except Exception as exc:  # Preisoption darf den Bericht nicht verhindern.
+        print(f"Warnung: SMARD-Preise nicht abrufbar: {exc}", file=sys.stderr)
+        if preis_datei.exists():
+            try:
+                preise = json.loads(preis_datei.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                preise = None
+    if preise is not None:
+        kosten = berechne_kostenschaetzung(df, datum, preise)
+        if kosten is not None:
+            ergebnis["kostenschaetzung"] = kosten
+        else:
+            print(
+                "Hinweis: Unvollständige SMARD-Preise; keine Kostenschätzung erstellt.",
+                file=sys.stderr,
+            )
+
     ziel_json = RAW_DIR / f"auswertung_{datum}.json"
     ziel_json.write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -579,7 +963,12 @@ def main(argv: list[str] | None = None) -> int:
     else:
         bericht_pfad = REPORT_DIR / f"redispatch_{datum}.md"
     bericht_pfad.parent.mkdir(parents=True, exist_ok=True)
-    bericht_pfad.write_text(erzeuge_markdown(ergebnis), encoding="utf-8")
+    svg_datei: str | None = None
+    svg_text = erzeuge_vergleich_svg(ergebnis)
+    if svg_text is not None:
+        svg_datei = f"redispatch_{datum}_vergleich.svg"
+        (bericht_pfad.parent / svg_datei).write_text(svg_text, encoding="utf-8")
+    bericht_pfad.write_text(erzeuge_markdown(ergebnis, svg_datei), encoding="utf-8")
 
     if args.json:
         print(json.dumps(ergebnis, ensure_ascii=False, indent=2))
@@ -587,6 +976,8 @@ def main(argv: list[str] | None = None) -> int:
         drucke_text(ergebnis)
         print()
         print(f"Markdown-Bericht: {bericht_pfad}")
+        if svg_datei:
+            print(f"Vergleichsgrafik: {bericht_pfad.parent / svg_datei}")
     if args.oeffnen:
         oeffne_markdown(bericht_pfad)
     return 0

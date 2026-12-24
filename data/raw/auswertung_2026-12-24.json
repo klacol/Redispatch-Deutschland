@@ -239,5 +239,26 @@
       "summe_mittlere_leistung_mw": 120.0,
       "summe_arbeit_mwh": 120.0
     }
-  ]
+  ],
+  "kostenschaetzung": {
+    "art": "Schätzung",
+    "methode": "Stundengewichtung mit SMARD-Day-Ahead-Preisen (DE-LU); Energie je Maßnahme gleichmäßig über das Zeitfenster verteilt",
+    "quelle_url": "https://www.smard.de/home/marktdaten",
+    "preis_api_url": "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_hour_1797807600000.json",
+    "preis_abgerufen_am": "2026-12-24T08:51:43+01:00",
+    "preisstunden": 24,
+    "tagesmittelpreis_eur_mwh": 82.01,
+    "ee_abregelung": {
+      "menge_mwh": 49294.28,
+      "gewichteter_preis_eur_mwh": 34.26,
+      "marktwert_eur": 1688961.92
+    },
+    "konventionelle_erhoehung": {
+      "menge_mwh": 28755.0,
+      "gewichteter_preis_eur_mwh": 42.8,
+      "marktwert_eur": 1230633.84
+    },
+    "summe_marktwert_eur": 2919595.75,
+    "vergleich_tagesmittel_eur": 6400984.06
+  }
 }

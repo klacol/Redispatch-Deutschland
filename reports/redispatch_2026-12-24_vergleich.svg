@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510" width="100%" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">EE-Abregelung und konventionelle Erhöhung am 24.12.2026</title>
+  <desc id="chart-desc">49,3 GWh erneuerbare Erzeugung wurden per Redispatch gedrosselt; 28,8 GWh konventionelle Erzeugung wurden erhöht. Das entspricht etwa 58 Prozent der EE-Reduktion.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #0f172a; }
+    .kicker { font-size: 14px; font-weight: 700; letter-spacing: 1.4px; fill: #64748b; }
+    .title { font-size: 30px; font-weight: 700; }
+    .subtitle { font-size: 17px; fill: #475569; }
+    .label { font-size: 20px; font-weight: 700; }
+    .value { font-size: 28px; font-weight: 700; }
+    .inbar { font-size: 17px; font-weight: 700; fill: #ffffff; }
+    .diff-label { font-size: 16px; font-weight: 600; fill: #475569; }
+    .diff-value { font-size: 19px; font-weight: 700; }
+    .note { font-size: 13px; fill: #64748b; }
+    </style>
+  <rect x="0" y="0" width="1000" height="510" rx="18" fill="#f8fafc"/>
+  <rect x="0" y="0" width="8" height="510" rx="4" fill="#16a34a"/>
+
+  <text x="48" y="50" class="kicker">REDISPATCH-TAGESBILANZ · 24.12.2026</text>
+  <text x="48" y="96" class="title">EE-Erzeugung gedrosselt, konventionell hochgefahren</text>
+  <text x="48" y="126" class="subtitle">Tagesarbeit der veröffentlichten Maßnahmen · Energie in Gigawattstunden (GWh)</text>
+
+  <text x="48" y="180" class="label">EE-Erzeugung gedrosselt</text>
+  <text x="952" y="180" text-anchor="end" class="value">49,3 GWh</text>
+  <rect x="48" y="194" width="904.0" height="58" rx="8" fill="#16a34a"/>
+
+  <text x="48" y="298" class="label">Konventionell hochgefahren</text>
+  <text x="952" y="298" text-anchor="end" class="value">28,8 GWh</text>
+  <rect x="48" y="312" width="527.3" height="58" rx="8" fill="#475569"/>
+  <text x="66" y="333" class="inbar">≈ 58 % der EE-Abregelung</text>
+
+  <line x1="48" y1="396" x2="952" y2="396" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="426" class="diff-label">Nicht als konventionelle Erhöhung erfasst</text>
+  <text x="952" y="426" text-anchor="end" class="diff-value">20,5 GWh · 42 % der EE-Abregelung</text>
+
+  <text x="48" y="459" class="note">Quelle: Netztransparenz – Redispatch · Stand: 24.12.2026, 08:30 Uhr MEZ · ohne Probefahrten</text>
+  <text x="48" y="477" class="note">Summe der veröffentlichten Maßnahmen-Arbeit (GESAMTE_ARBEIT_MWH). Keine 1:1-Zuordnung von Abregelung und Ersatz.</text>
+  <text x="48" y="495" class="note">Nicht dargestellt: konventionelle Reduktion und sonstige Maßnahmen.</text>
+</svg>
